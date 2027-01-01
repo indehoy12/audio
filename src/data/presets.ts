@@ -647,12 +647,12 @@ export const SCRIPT_TEMPLATES: ScriptTemplate[] = [
     },
   },
   {
-    id: 'tpl_misteri_loker_7',
-    title: 'Misteri Loker Nomor Tujuh',
-    category: 'Misteri Sekolah',
+    id: 'tpl_naya_pagi_kelas5',
+    title: 'Pagi Seru di Kelas Lima',
+    category: 'Dunia Naya',
     mode: 'dialogue',
     description:
-      'Adegan pembuka trio utama Bimo Pradana, Lani Kirana Putri, dan Dito Ramadhan bersama Pak Harun (pak_guru), Bu Anisa (bu_dokter), dan Rani Melati.',
+      'Adegan pembuka Naya, Aurel, Raka, Nino, Bu Ratih, dan Bu Siti dengan suasana sekolah & keluarga hangat.',
     dialogueConfig: {
       speakers: [
         {
@@ -662,100 +662,86 @@ export const SCRIPT_TEMPLATES: ScriptTemplate[] = [
           genderOverride: 'male',
           role: 'narrator',
           style:
-            'Balanced medium-low Indonesian male storyteller with a calm, steady, warm natural voice for school mystery stories. More composed and grounded than a playful comedian, with smooth clear articulation and unhurried pacing. Never overly heavy, deep, booming, or gravelly.',
+            'Balanced medium-low Indonesian male storyteller with a calm, steady, warm natural voice for slice-of-life elementary school and family stories. Composed and engaging with smooth clear articulation and unhurried pacing. Never overly heavy, deep, booming, or goofy.',
         },
         {
           id: 'speaker_2',
-          name: 'Bimo Pradana',
-          voiceProfileId: 'puck_tenang',
-          baseVoiceOverride: 'Charon',
-          genderOverride: 'male',
-          role: 'character',
-          style:
-            'Indonesian teenage boy, 13-15, clear calm slightly low voice, smart, observant, logical, measured pacing, firm and focused when spotting a clue',
-        },
-        {
-          id: 'speaker_3',
-          name: 'Lani Kirana Putri',
-          voiceProfileId: 'kore_ringan',
-          role: 'character',
-          style:
-            'Indonesian teenage girl, 13-15, bright warm clear voice, smart, critical, brave and empathetic, natural curious intonation while remaining firm',
-        },
-        {
-          id: 'speaker_4',
-          name: 'Dito Ramadhan',
-          voiceProfileId: 'puck_jenaka',
-          role: 'character',
-          style:
-            'Indonesian teenage boy, 13-15, light slightly high cheerful voice, funny, spontaneous, loyal food-lover, expressive slightly quick pacing with comedic pauses',
-        },
-        {
-          id: 'speaker_5',
-          name: 'Pak Harun Firmansyah',
-          voiceProfileId: 'puck_tenang',
-          baseVoiceOverride: 'Charon',
-          genderOverride: 'male',
-          role: 'character',
-          style:
-            'Senior Indonesian male teacher, 52-54, low warm friendly voice, wise, experienced, comforting grandfatherly mentor tone',
-        },
-        {
-          id: 'speaker_6',
-          name: 'Bu Anisa Permatasari',
-          voiceProfileId: 'kore_ringan',
-          role: 'character',
-          style:
-            'Indonesian female doctor or health staff, 30-32, clear reassuring calm voice, professional, caring, gentle steady tone',
-        },
-        {
-          id: 'speaker_7',
-          name: 'Rani Melati (Mbak Koki)',
+          name: 'Naya',
           voiceProfileId: 'zephyr_ringan',
           role: 'character',
           style:
-            'Young Indonesian woman working at the school canteen, 25-27, lively cheerful responsive voice, nimble, hardworking, playful humor',
+            'Indonesian elementary school girl, 11 years old, bright spontaneous expressive light voice, cheerful curious slightly clumsy yet responsible lead character, lively natural cadence',
+        },
+        {
+          id: 'speaker_3',
+          name: 'Aurel',
+          voiceProfileId: 'zephyr_lembut',
+          role: 'character',
+          style:
+            'Indonesian elementary school girl, 11 years old, soft clear orderly voice, smart creative caring and calm best friend, gentle neat articulation',
+        },
+        {
+          id: 'speaker_4',
+          name: 'Raka',
+          voiceProfileId: 'puck_jenaka',
+          role: 'character',
+          style:
+            'Indonesian elementary school boy, 11 years old, relaxed slightly nasal playful humorous voice, clever mischievous yet dependable friend, breezy comedic timing',
+        },
+        {
+          id: 'speaker_5',
+          name: 'Bu Ratih',
+          voiceProfileId: 'kore_ringan',
+          role: 'character',
+          style:
+            'Indonesian female elementary school teacher, 32 years old, friendly calm authoritative voice, patient wise disciplined homeroom teacher, clear pleasant pacing',
+        },
+        {
+          id: 'speaker_6',
+          name: 'Pak Joko',
+          voiceProfileId: 'puck_tenang',
+          baseVoiceOverride: 'Charon',
+          genderOverride: 'male',
+          role: 'character',
+          style:
+            'Indonesian school security guard, 48 years old, slightly deep relaxed familiar voice, humorous attentive kindly uncle tone, warm natural chuckle',
         },
       ],
       lines: [
         {
           speakerId: 'speaker_1',
-          text: 'Sore itu koridor sekolah mulai sepi, tapi pintu loker nomor tujuh di dekat ruang arsip justru terbuka sendiri.',
+          text: 'Pagi itu di halaman sekolah, Naya sudah berlari sambil menenteng tas gambar yang resletingnya setengah terbuka.',
         },
         {
           speakerId: 'speaker_2',
-          text: 'Tunggu. Ada satu hal yang belum kita periksa.',
+          text: 'Aurel! Tunggu dulu, kok pensil penghapusku malah jadi ada dua di tas?',
         },
         {
           speakerId: 'speaker_3',
-          text: 'Mo, coba lihat dari sisi yang lain. Di engselnya ada bekas cat biru yang masih baru.',
+          text: 'Coba kita urutkan pelan-pelan ya, Nay. Tadi terakhir kamu buka tas di mana?',
         },
         {
           speakerId: 'speaker_4',
-          text: 'Kalau ini misteri, kenapa aku yang lapar?',
+          text: 'Santai aja, Nay. Soal cari alasan masuk akal atau trik rapi, aku ahlinya!',
         },
         {
           speakerId: 'speaker_5',
-          text: 'Selama Bapak mengajar di sini, ruang arsip itu selalu menyimpan cerita menarik.',
+          text: 'Anak-anak, sebelum pelajaran dimulai, mari kita cek lagi jadwal piket kelas lima hari ini.',
         },
         {
           speakerId: 'speaker_6',
-          text: 'Tenang, jangan terlalu tegang. Duduk sebentar dan minum air hangat dulu, ya.',
-        },
-        {
-          speakerId: 'speaker_7',
-          text: '<laugh> Nah, kalau Dito sudah mampir ke kantin, berarti misterinya lagi istirahat makan siang!',
+          text: 'Hati-hati nyebrangnya ya, Nak. Kalau sepeda rodanya kempes, bawa saja ke dekat pos.',
         },
       ],
     },
   },
   {
-    id: 'tpl_misteri_ruang_seni',
-    title: 'Jejak Cat Biru di Ruang Seni',
-    category: 'Misteri Sekolah',
+    id: 'tpl_naya_rumah_nenek',
+    title: 'Kejutan Rumah Nenek (Season 2)',
+    category: 'Dunia Naya',
     mode: 'dialogue',
     description:
-      'Investigasi ruang seni bersama Bimo, Lani, Fajar Wicaksana, Tari Sekar Ayuningtyas, Bu Maya Larasati, dan Pak Bayu Prasetyo (Kurir).',
+      'Interaksi hangat keluarga Naya (Nino, Ibu, Ayah) bersama karakter Season 2 (Kak Dinda, Nenek, Kakek, Bu Maya).',
     dialogueConfig: {
       speakers: [
         {
@@ -765,77 +751,259 @@ export const SCRIPT_TEMPLATES: ScriptTemplate[] = [
           genderOverride: 'male',
           role: 'narrator',
           style:
-            'Balanced medium-low Indonesian male storyteller with a calm, steady, warm natural voice for school mystery stories. More composed and grounded than a playful comedian, with smooth clear articulation and unhurried pacing. Never overly heavy, deep, booming, or gravelly.',
+            'Balanced medium-low Indonesian male storyteller with a calm, steady, warm natural voice for slice-of-life elementary school and family stories. Composed and engaging with smooth clear articulation and unhurried pacing. Never overly heavy, deep, booming, or goofy.',
         },
         {
           id: 'speaker_2',
-          name: 'Bimo Pradana',
-          voiceProfileId: 'puck_tenang',
-          baseVoiceOverride: 'Charon',
-          genderOverride: 'male',
+          name: 'Naya',
+          voiceProfileId: 'zephyr_ringan',
           role: 'character',
           style:
-            'Indonesian teenage boy, 13-15, clear calm slightly low voice, smart, observant, logical, measured pacing, firm and focused when spotting a clue',
+            'Indonesian elementary school girl, 11 years old, bright spontaneous expressive light voice, cheerful curious slightly clumsy yet responsible lead character, lively natural cadence',
         },
         {
           id: 'speaker_3',
-          name: 'Fajar Wicaksana',
+          name: 'Nino',
+          voiceProfileId: 'puck_jenaka',
+          role: 'character',
+          style:
+            'Cute Indonesian kindergarten boy, 5 years old, very light high-pitched playful innocent toddler voice, cheeky clever little brother, bright bouncy child cadence',
+        },
+        {
+          id: 'speaker_4',
+          name: 'Ibu',
+          voiceProfileId: 'zephyr_lembut',
+          role: 'character',
+          style:
+            'Indonesian mother, 35 years old, warm loving soft maternal voice, patient and gently firm when needed, natural comforting family tone',
+        },
+        {
+          id: 'speaker_5',
+          name: 'Ayah',
           voiceProfileId: 'puck_tenang',
           baseVoiceOverride: 'Charon',
           genderOverride: 'male',
           role: 'character',
           style:
-            'Indonesian teenage boy, 14-16, calm sharp clear voice, analytical, ambitious, skeptical, articulate measured pacing',
-        },
-        {
-          id: 'speaker_4',
-          name: 'Tari Sekar Ayuningtyas',
-          voiceProfileId: 'zephyr_ringan',
-          role: 'character',
-          style:
-            'Indonesian teenage girl, 13-15, cheerful expressive bright light voice, artistic, imaginative, lively melodic tone',
-        },
-        {
-          id: 'speaker_5',
-          name: 'Bu Maya Larasati',
-          voiceProfileId: 'zephyr_ringan',
-          role: 'character',
-          style:
-            'Young Indonesian female art teacher, 26-28, bright expressive cheerful voice, artistic, creative, warm inspiring energy',
+            'Indonesian father, 38 years old, relaxed warm medium-low voice, humorous patient responsible dad, easygoing friendly tone without being booming',
         },
         {
           id: 'speaker_6',
-          name: 'Pak Bayu Prasetyo (Kurir)',
-          voiceProfileId: 'puck_hangat_ringan',
+          name: 'Nenek',
+          voiceProfileId: 'zephyr_lembut',
           role: 'character',
           style:
-            'Indonesian courier, 29-31, light polite slightly brisk voice, nimble, efficient, friendly everyday energy',
+            'Elderly Indonesian grandmother, 63 years old, slow soft warm affectionate voice, wise loving elder, gentle soothing storytelling tempo',
+        },
+        {
+          id: 'speaker_7',
+          name: 'Kakek',
+          voiceProfileId: 'puck_tenang',
+          baseVoiceOverride: 'Charon',
+          genderOverride: 'male',
+          role: 'character',
+          style:
+            'Elderly Indonesian grandfather, 67 years old, low gently raspy natural warm voice, humorous storyteller elder, relaxed affectionate twinkle',
         },
       ],
       lines: [
         {
           speakerId: 'speaker_1',
-          text: 'Pagi itu ruangan seni dipenuhi aroma cat baru, dan selembar sketsa misterius tergeletak di atas meja juri.',
-        },
-        {
-          speakerId: 'speaker_2',
-          text: 'Kalau dilihat dari sudut lipatannya, kertas ini diselipkan lewat celah jendela sebelah timur.',
+          text: 'Liburan akhir semester tiba, dan keluarga Naya berkunjung ke rumah Nenek dan Kakek di desa yang sejuk.',
         },
         {
           speakerId: 'speaker_3',
-          text: 'Teori tanpa bukti kuat itu cuma kebetulan yang kebetulan rapi, Bimo.',
+          text: 'Kak Naya, kalau aku ikut beresin mainan, boleh minta susu cokelat nggak?',
         },
         {
           speakerId: 'speaker_4',
-          text: 'Lihat deh goresan cat birunya, ini mirip sekali sama lukisan di aula!',
+          text: 'Naya, sebelum main sama Nino, tas sekolah dan buku PR-nya ditaruh yang rapi dulu, ya.',
         },
         {
           speakerId: 'speaker_5',
-          text: 'Wah, warna dan sudut pandangnya menarik sekali! Siapa yang menggambar ini?',
+          text: 'Wah, kalau sudah ada dua jagoan rumah yang kerja sama, beresin halaman pasti cepat.',
         },
         {
           speakerId: 'speaker_6',
-          text: 'Permisi, paket atas nama sekolah sudah saya titipkan di meja piket tadi pagi.',
+          text: 'Duduk sebentar di teras, Nak. Nenek masih punya cerita lama waktu ibumu masih kecil.',
+        },
+        {
+          speakerId: 'speaker_7',
+          text: 'Heh, zaman kakek dulu sepeda belum ada lampu LED, jalannya ditemani cahaya kunang-kunang.',
+        },
+        {
+          speakerId: 'speaker_2',
+          text: 'Wah, seru banget! Nanti malam aku mau catat semua ceritanya buat tugas sekolah!',
+        },
+      ],
+    },
+  },
+  {
+    id: 'tpl_srt_tim_inti',
+    title: 'Koordinasi Tim Si Hoodie Merah',
+    category: 'SRT Kacaurus',
+    mode: 'dialogue',
+    description:
+      'Adegan pembuka karakter inti Kacaurus V8.0: Si Hoodie Merah, Pak Arman, Sari, Naya, Dito, dan Bu Mira.',
+    dialogueConfig: {
+      speakers: [
+        {
+          id: 'speaker_1',
+          name: 'Narator',
+          voiceProfileId: 'puck_tenang',
+          genderOverride: 'male',
+          role: 'narrator',
+          style:
+            'Balanced medium-low Indonesian male storyteller with a calm, steady, warm natural voice for animated event, community, and workplace stories. Smooth clear articulation and unhurried pacing. Never overly heavy, deep, booming, or goofy.',
+        },
+        {
+          id: 'speaker_2',
+          name: 'Si Hoodie Merah',
+          voiceProfileId: 'puck_dramatis_ringan',
+          baseVoiceOverride: 'Fenrir',
+          genderOverride: 'male',
+          role: 'character',
+          style:
+            'Clear confident approachable young-adult Indonesian male problem solver, crisp helpful lead energy, moderate-bright tone (never overly aggressive).',
+        },
+        {
+          id: 'speaker_3',
+          name: 'Pak Arman',
+          voiceProfileId: 'puck_dramatis_ringan',
+          baseVoiceOverride: 'Fenrir',
+          genderOverride: 'male',
+          role: 'character',
+          style:
+            'Firm thorough Indonesian male contractor, 43 years old, grounded decisive authoritative tone.',
+        },
+        {
+          id: 'speaker_4',
+          name: 'Sari',
+          voiceProfileId: 'zephyr_ringan',
+          role: 'character',
+          style:
+            'Bright agile creative young Indonesian female photographer, 27 years old, light expressive natural tone.',
+        },
+        {
+          id: 'speaker_5',
+          name: 'Naya',
+          voiceProfileId: 'kore_ringan',
+          role: 'character',
+          style:
+            'Crisp articulate confident Indonesian female wedding planner, 26 years old, brisk organized professional coordinator voice with clear mid-range tone. Distinct from soft shy younger girls.',
+        },
+        {
+          id: 'speaker_6',
+          name: 'Dito',
+          voiceProfileId: 'puck_jenaka',
+          baseVoiceOverride: 'Fenrir',
+          genderOverride: 'male',
+          role: 'character',
+          style:
+            'Witty confident expressive Indonesian male MC and entertainer, 29 years old, projecting lively charismatic host voice.',
+        },
+      ],
+      lines: [
+        {
+          speakerId: 'speaker_1',
+          text: 'Pagi itu di area acara SRT Studio, seluruh tim inti sudah sibuk bersiap sebelum tamu pertama tiba.',
+        },
+        {
+          speakerId: 'speaker_2',
+          text: 'Tenang, setiap kendala teknis pasti ada jalan keluarnya. Mari kita cek satu per satu!',
+        },
+        {
+          speakerId: 'speaker_3',
+          text: 'Rangka tenda dan jalur listrik utama sudah aman, tinggal uji lampu panggung sekali lagi.',
+        },
+        {
+          speakerId: 'speaker_4',
+          text: 'Siap, saya sudah ambil posisi kamera di sisi kiri supaya momen pembukaan tertangkap semua.',
+        },
+        {
+          speakerId: 'speaker_5',
+          text: 'Daftar tamu VIP juga sudah rapi, tinggal menunggu aba-aba dari Dito di belakang panggung.',
+        },
+        {
+          speakerId: 'speaker_6',
+          text: 'Selamat datang semuanya! Hari ini acaranya bakal seru dan penuh kejutan!',
+        },
+      ],
+    },
+  },
+  {
+    id: 'tpl_srt_resepsi',
+    title: 'Balik Layar Resepsi & Event',
+    category: 'SRT Kacaurus',
+    mode: 'dialogue',
+    description:
+      'Kolaborasi NPC Pernikahan, Event & Seminar, serta Lansia: Aisyah, Arif, Kris, Rina, dan Nabila.',
+    dialogueConfig: {
+      speakers: [
+        {
+          id: 'speaker_1',
+          name: 'Narator',
+          voiceProfileId: 'puck_tenang',
+          genderOverride: 'male',
+          role: 'narrator',
+          style:
+            'Balanced medium-low Indonesian male storyteller with a calm, steady, warm natural voice for animated event, community, and workplace stories. Smooth clear articulation and unhurried pacing. Never overly heavy, deep, booming, or goofy.',
+        },
+        {
+          id: 'speaker_2',
+          name: 'Aisyah',
+          voiceProfileId: 'zephyr_lembut',
+          role: 'character',
+          style:
+            'Indonesian female character, 26 tahun old, role: Pengantin wanita. Traits: pemalu tetapi peduli. Physical rhythm: tenang. Natural conversational Indonesian acting.',
+        },
+        {
+          id: 'speaker_3',
+          name: 'Arif',
+          voiceProfileId: 'puck_jenaka',
+          role: 'character',
+          style:
+            'Indonesian male character, 29 tahun old, role: Pengantin pria. Traits: santai dan humoris. Physical rhythm: terukur. Natural conversational Indonesian acting.',
+        },
+        {
+          id: 'speaker_4',
+          name: 'Kris',
+          voiceProfileId: 'puck_tenang',
+          baseVoiceOverride: 'Charon',
+          genderOverride: 'male',
+          role: 'character',
+          style:
+            'Indonesian male character, 56 tahun old, role: MC event. Traits: teliti dan disiplin. Physical rhythm: sigap. Natural conversational Indonesian acting, warm grounded slightly low tone without being booming.',
+        },
+        {
+          id: 'speaker_5',
+          name: 'Nabila',
+          voiceProfileId: 'zephyr_lembut',
+          role: 'character',
+          style:
+            'Indonesian female character, senior 77 tahun old, role: Nenek tamu. Traits: ceria dan ekspresif. Physical rhythm: terukur. Natural conversational Indonesian acting.',
+        },
+      ],
+      lines: [
+        {
+          speakerId: 'speaker_1',
+          text: 'Di ruang rias belakang gedung, suasana hangat keluarga menyatu dengan kesibukan panitia resepsi.',
+        },
+        {
+          speakerId: 'speaker_2',
+          text: 'Terima kasih banyak ya sudah membantu menyiapkan semuanya dengan begitu rapi.',
+        },
+        {
+          speakerId: 'speaker_3',
+          text: 'Yang penting hari ini kita santai saja, nanti kalau grogi tinggal lihat senyum tamu di depan.',
+        },
+        {
+          speakerId: 'speaker_4',
+          text: 'Baik, lima menit lagi pintu utama kita buka dan musik pembuka segera dimulai.',
+        },
+        {
+          speakerId: 'speaker_5',
+          text: 'Senang sekali melihat cucu dan seluruh keluarga berkumpul sehat dan penuh tawa hari ini.',
         },
       ],
     },

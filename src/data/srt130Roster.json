@@ -1,0 +1,1954 @@
+[
+  {
+    "no": 0,
+    "name": "Narator",
+    "assetId": "narator",
+    "aliases": [
+      "narator",
+      "narrator",
+      "pencerita",
+      "pengisi suara",
+      "vo",
+      "voice over"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "Dewasa Muda",
+    "role": "Pencerita Utama",
+    "voiceCharacteristics": "Pria suara sedang & tenang (Puck), mantap dan akrab tanpa terlalu berat",
+    "stylePrompt": "Balanced medium-low Indonesian male storyteller with a calm, steady, warm natural voice for animated event, community, and workplace stories. Smooth clear articulation and unhurried pacing. Never overly heavy, deep, booming, or goofy."
+  },
+  {
+    "no": 1,
+    "name": "Si Hoodie Merah",
+    "assetId": "hoodie-merah",
+    "aliases": [
+      "hoodie-merah",
+      "si hoodie merah",
+      "hoodie merah",
+      "hoodie"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "belum ditetapkan",
+    "role": "Pencari solusi",
+    "voiceCharacteristics": "Laki-laki · ramah, solutif · gerak sigap",
+    "stylePrompt": "Indonesian male character, clear confident approachable young-adult male problem solver, crisp helpful lead energy, moderate-bright tone (never overly aggressive)."
+  },
+  {
+    "no": 2,
+    "name": "Pak Arman",
+    "assetId": "pak-arman",
+    "aliases": [
+      "pak-arman",
+      "pak arman"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "43 tahun",
+    "role": "Kontraktor",
+    "voiceCharacteristics": "Laki-laki · tegas, teliti · gerak mantap",
+    "stylePrompt": "Indonesian  character,  contractor, 43, grounded decisive authoritative tone."
+  },
+  {
+    "no": 3,
+    "name": "Sari",
+    "assetId": "sari",
+    "aliases": [
+      "sari"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "27 tahun",
+    "role": "Fotografer",
+    "voiceCharacteristics": "Perempuan · peka, kreatif · gerak lincah",
+    "stylePrompt": "Indonesian female character, bright agile creative young Indonesian woman photographer, 27, light expressive natural tone."
+  },
+  {
+    "no": 4,
+    "name": "Bu Ratih",
+    "assetId": "bu-ratih",
+    "aliases": [
+      "bu-ratih",
+      "bu ratih"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "42 tahun",
+    "role": "Guru",
+    "voiceCharacteristics": "Perempuan · sabar, disiplin · gerak tenang",
+    "stylePrompt": "Indonesian  character,  teacher, 42, clear composed reassuring tone."
+  },
+  {
+    "no": 5,
+    "name": "Joko",
+    "assetId": "joko",
+    "aliases": [
+      "joko"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "29 tahun",
+    "role": "Teknisi IT",
+    "voiceCharacteristics": "Laki-laki · analitis, fokus · gerak terukur",
+    "stylePrompt": "Indonesian  character,  IT technician, 29, steady clear measured tone."
+  },
+  {
+    "no": 6,
+    "name": "Naya",
+    "assetId": "naya",
+    "aliases": [
+      "naya"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "26 tahun",
+    "role": "Perencana pernikahan",
+    "voiceCharacteristics": "Perempuan · organisatoris, hangat · gerak sigap",
+    "stylePrompt": "Crisp articulate confident Indonesian female wedding planner, 26 years old, brisk organized professional coordinator voice with clear mid-range tone. Distinct from soft shy voices."
+  },
+  {
+    "no": 7,
+    "name": "Bima",
+    "assetId": "bima",
+    "aliases": [
+      "bima"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "28 tahun",
+    "role": "Koordinator undangan",
+    "voiceCharacteristics": "Laki-laki · rapi, komunikatif · gerak terukur",
+    "stylePrompt": "Indonesian  character,  coordinator, 28, polite steady balanced tone."
+  },
+  {
+    "no": 8,
+    "name": "Lala",
+    "assetId": "lala",
+    "aliases": [
+      "lala"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "25 tahun",
+    "role": "Event host",
+    "voiceCharacteristics": "Perempuan · ceria, ekspresif · gerak lincah",
+    "stylePrompt": "Indonesian  character,  event host, 25, upbeat lively tone."
+  },
+  {
+    "no": 9,
+    "name": "Pak Darto",
+    "assetId": "pak-darto",
+    "aliases": [
+      "pak-darto",
+      "pak darto"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "47 tahun",
+    "role": "Teknisi lapangan",
+    "voiceCharacteristics": "Laki-laki · praktis, berpengalaman · gerak mantap",
+    "stylePrompt": "Indonesian  character,  field technician, 47, warm grounded mature tone."
+  },
+  {
+    "no": 10,
+    "name": "Citra",
+    "assetId": "citra",
+    "aliases": [
+      "citra"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "31 tahun",
+    "role": "Pemilik toko hadiah",
+    "voiceCharacteristics": "Perempuan · ramah, kreatif · gerak tenang",
+    "stylePrompt": "Indonesian female character, friendly creative calm Indonesian woman gift shop owner, 31, soft pleasant tone."
+  },
+  {
+    "no": 11,
+    "name": "Dito",
+    "assetId": "dito",
+    "aliases": [
+      "dito"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "29 tahun",
+    "role": "MC / entertainer",
+    "voiceCharacteristics": "Laki-laki · jenaka, percaya diri · gerak ekspresif",
+    "stylePrompt": "Indonesian  character,  MC and entertainer, 29, projecting lively charismatic host voice."
+  },
+  {
+    "no": 12,
+    "name": "Rio",
+    "assetId": "rio",
+    "aliases": [
+      "rio"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "26 tahun",
+    "role": "Atlet / pengelola olahraga",
+    "voiceCharacteristics": "Laki-laki · aktif, sportif · gerak energik",
+    "stylePrompt": "Indonesian  character,  athlete, 26, bright strong upbeat tone."
+  },
+  {
+    "no": 13,
+    "name": "Tika",
+    "assetId": "tika",
+    "aliases": [
+      "tika"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "25 tahun",
+    "role": "Operator acara",
+    "voiceCharacteristics": "Perempuan · teliti, tanggap · gerak terukur",
+    "stylePrompt": "Indonesian  character,  event operator, 25, crisp clear nimble tone."
+  },
+  {
+    "no": 14,
+    "name": "Bayu",
+    "assetId": "bayu",
+    "aliases": [
+      "bayu"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "31 tahun",
+    "role": "Pemilik usaha kuliner",
+    "voiceCharacteristics": "Laki-laki · ramah, pekerja keras · gerak sigap",
+    "stylePrompt": "Indonesian  character,  culinary owner, 31, warm approachable lively tone."
+  },
+  {
+    "no": 15,
+    "name": "Bu Mira",
+    "assetId": "bu-mira",
+    "aliases": [
+      "bu-mira",
+      "bu mira"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "44 tahun",
+    "role": "Pemilik katering",
+    "voiceCharacteristics": "Perempuan · hangat, cekatan · gerak mantap",
+    "stylePrompt": "Indonesian  character,  catering owner, 44, motherly steady friendly tone."
+  },
+  {
+    "no": 16,
+    "name": "Pak Agus",
+    "assetId": "pak-agus",
+    "aliases": [
+      "pak-agus",
+      "pak agus"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "40 tahun",
+    "role": "Petugas event",
+    "voiceCharacteristics": "Laki-laki · waspada, sopan · gerak mantap",
+    "stylePrompt": "Indonesian  character,  event officer, 40, steady respectful mature tone."
+  },
+  {
+    "no": 17,
+    "name": "Vina",
+    "assetId": "vina",
+    "aliases": [
+      "vina"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "22 tahun",
+    "role": "Kreator muda",
+    "voiceCharacteristics": "Perempuan · penasaran, ceria · gerak lincah",
+    "stylePrompt": "Indonesian  character,  creator, 22, bright nimble youthful tone."
+  },
+  {
+    "no": 18,
+    "name": "Farhan",
+    "assetId": "farhan",
+    "aliases": [
+      "farhan"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "27 tahun",
+    "role": "Pengembang website",
+    "voiceCharacteristics": "Laki-laki · logis, sabar · gerak terukur",
+    "stylePrompt": "Indonesian  character,  web developer, 27, clear thoughtful tone."
+  },
+  {
+    "no": 19,
+    "name": "Raka",
+    "assetId": "raka",
+    "aliases": [
+      "raka"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "28 tahun",
+    "role": "Koordinator turnamen",
+    "voiceCharacteristics": "Laki-laki · kompetitif, adil · gerak energik",
+    "stylePrompt": "Indonesian  character,  tournament coordinator, 28, clear brisk tone."
+  },
+  {
+    "no": 20,
+    "name": "Kevin",
+    "assetId": "kevin",
+    "aliases": [
+      "kevin"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "30 tahun",
+    "role": "Pemilik bisnis ritel",
+    "voiceCharacteristics": "Laki-laki · percaya diri, ramah · gerak mantap",
+    "stylePrompt": "Indonesian  character,  retail owner, 30, smooth assertive upbeat tone."
+  },
+  {
+    "no": 21,
+    "name": "Fikri",
+    "assetId": "fikri",
+    "aliases": [
+      "fikri"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "24 tahun",
+    "role": "Operator check-in",
+    "voiceCharacteristics": "Laki-laki · cekatan, ramah · gerak sigap",
+    "stylePrompt": "Indonesian  character,  check-in operator, 24, crisp welcoming service tone."
+  },
+  {
+    "no": 22,
+    "name": "Pak Harun",
+    "assetId": "pak-harun",
+    "aliases": [
+      "pak-harun",
+      "pak harun"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "54 tahun",
+    "role": "Kepala sekolah",
+    "voiceCharacteristics": "Laki-laki · berwibawa, bijaksana · gerak tenang",
+    "stylePrompt": "Indonesian  character,  school principal, 54, warm dignified low-medium tone."
+  },
+  {
+    "no": 23,
+    "name": "Pak Hendra",
+    "assetId": "pak-hendra",
+    "aliases": [
+      "pak-hendra",
+      "pak hendra"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "45 tahun",
+    "role": "Manajer proyek",
+    "voiceCharacteristics": "Laki-laki · terstruktur, diplomatis · gerak mantap",
+    "stylePrompt": "Indonesian  character,  project manager, 45, calm steady executive tone."
+  },
+  {
+    "no": 24,
+    "name": "Pak Wawan",
+    "assetId": "pak-wawan",
+    "aliases": [
+      "pak-wawan",
+      "pak wawan"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "48 tahun",
+    "role": "Pengusaha UMKM",
+    "voiceCharacteristics": "Laki-laki · ulet, humoris · gerak tenang",
+    "stylePrompt": "Indonesian  character,  UMKM owner, 48, warm easygoing mature chuckle."
+  },
+  {
+    "no": 25,
+    "name": "Bu Rina",
+    "assetId": "bu-rina",
+    "aliases": [
+      "bu-rina",
+      "bu rina"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "33 tahun",
+    "role": "Admin / resepsionis",
+    "voiceCharacteristics": "Perempuan · rapi, ramah · gerak terukur",
+    "stylePrompt": "Indonesian  character,  admin receptionist, 33, clear polite articulate tone."
+  },
+  {
+    "no": 26,
+    "name": "Bu Maya",
+    "assetId": "bu-maya",
+    "aliases": [
+      "bu-maya",
+      "bu maya"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "41 tahun",
+    "role": "Manajer operasional",
+    "voiceCharacteristics": "Perempuan · tegas, empati · gerak mantap",
+    "stylePrompt": "Indonesian  character,  operations manager, 41, composed authoritative warm tone."
+  },
+  {
+    "no": 27,
+    "name": "Alya",
+    "assetId": "alya",
+    "aliases": [
+      "alya"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "25 tahun",
+    "role": "Desainer visual",
+    "voiceCharacteristics": "Perempuan · imajinatif, detail · gerak lincah",
+    "stylePrompt": "Indonesian  character,  visual designer, 25, light expressive tone."
+  },
+  {
+    "no": 28,
+    "name": "Dinda",
+    "assetId": "dinda",
+    "aliases": [
+      "dinda"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "29 tahun",
+    "role": "Pemilik butik",
+    "voiceCharacteristics": "Perempuan · modis, ramah · gerak tenang",
+    "stylePrompt": "Indonesian  character,  boutique owner, 29, smooth relaxed warm tone."
+  },
+  {
+    "no": 29,
+    "name": "Keisha",
+    "assetId": "keisha",
+    "aliases": [
+      "keisha"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "27 tahun",
+    "role": "Penyelenggara komunitas",
+    "voiceCharacteristics": "Perempuan · supel, aktif · gerak energik",
+    "stylePrompt": "Indonesian  character,  community organizer, 27, bright energetic clear tone."
+  },
+  {
+    "no": 30,
+    "name": "Nino",
+    "assetId": "nino",
+    "aliases": [
+      "nino"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "24 tahun",
+    "role": "Pengembang game",
+    "voiceCharacteristics": "Laki-laki · penasaran, kreatif · gerak lincah",
+    "stylePrompt": "Indonesian  character,  game developer, 24, light enthusiastic tone."
+  },
+  {
+    "no": 31,
+    "name": "Aditya",
+    "assetId": "npc-01",
+    "aliases": [
+      "npc-01",
+      "aditya"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "19 tahun",
+    "role": "tamu resepsi",
+    "voiceCharacteristics": "Laki-laki · ramah dan terbuka · gerak aktif",
+    "stylePrompt": "Indonesian male character, cheerful witty friendly 19-year-old Indonesian young man (Aditya), light expressive casual youth tone with comedic timing."
+  },
+  {
+    "no": 32,
+    "name": "Amelia",
+    "assetId": "npc-02",
+    "aliases": [
+      "npc-02",
+      "amelia"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "26 tahun",
+    "role": "tamu resepsi",
+    "voiceCharacteristics": "Perempuan · teliti dan disiplin · gerak sigap",
+    "stylePrompt": "Indonesian female character (Amelia), young adult 26 tahun old, role: tamu resepsi. Traits: teliti dan disiplin. Rhythm: sigap. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 33,
+    "name": "Bella",
+    "assetId": "npc-03",
+    "aliases": [
+      "npc-03",
+      "bella"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "33 tahun",
+    "role": "tamu resepsi",
+    "voiceCharacteristics": "Perempuan · berwibawa dan bijak · gerak ekspresif",
+    "stylePrompt": "Indonesian female character (Bella), young adult 33 tahun old, role: tamu resepsi. Traits: berwibawa dan bijak. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 34,
+    "name": "Bagus",
+    "assetId": "npc-04",
+    "aliases": [
+      "npc-04",
+      "bagus"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "40 tahun",
+    "role": "tamu resepsi",
+    "voiceCharacteristics": "Laki-laki · sabar dan hangat · gerak tenang",
+    "stylePrompt": "Indonesian male character, patient warm grounded 40-year-old Indonesian man (Pak Bagus), calm mature friendly middle-aged voice."
+  },
+  {
+    "no": 35,
+    "name": "Cahyo",
+    "assetId": "npc-05",
+    "aliases": [
+      "npc-05",
+      "cahyo"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "47 tahun",
+    "role": "tamu resepsi",
+    "voiceCharacteristics": "Laki-laki · ceria dan ekspresif · gerak terukur",
+    "stylePrompt": "Indonesian male character (Cahyo), mature adult 47 tahun old, role: tamu resepsi. Traits: ceria dan ekspresif. Rhythm: terukur. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 36,
+    "name": "Cindy",
+    "assetId": "npc-06",
+    "aliases": [
+      "npc-06",
+      "cindy"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "54 tahun",
+    "role": "tamu resepsi",
+    "voiceCharacteristics": "Perempuan · aktif dan spontan · gerak aktif",
+    "stylePrompt": "Indonesian female character (Cindy), mature adult 54 tahun old, role: tamu resepsi. Traits: aktif dan spontan. Rhythm: aktif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 37,
+    "name": "Damar",
+    "assetId": "npc-07",
+    "aliases": [
+      "npc-07",
+      "damar"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "22 tahun",
+    "role": "pengunjung festival",
+    "voiceCharacteristics": "Laki-laki · sigap dan komunikatif · gerak sigap",
+    "stylePrompt": "Indonesian male character (Damar), young adult 22 tahun old, role: pengunjung festival. Traits: sigap dan komunikatif. Rhythm: sigap. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 38,
+    "name": "Dewi",
+    "assetId": "npc-08",
+    "aliases": [
+      "npc-08",
+      "dewi"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "29 tahun",
+    "role": "pengunjung festival",
+    "voiceCharacteristics": "Perempuan · tenang dan observatif · gerak ekspresif",
+    "stylePrompt": "Indonesian female character (Dewi), young adult 29 tahun old, role: pengunjung festival. Traits: tenang dan observatif. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 39,
+    "name": "Elsa",
+    "assetId": "npc-09",
+    "aliases": [
+      "npc-09",
+      "elsa"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "36 tahun",
+    "role": "pengunjung festival",
+    "voiceCharacteristics": "Perempuan · pemalu tetapi peduli · gerak tenang",
+    "stylePrompt": "Indonesian female character (Elsa), young adult 36 tahun old, role: pengunjung festival. Traits: pemalu tetapi peduli. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 40,
+    "name": "Eko",
+    "assetId": "npc-10",
+    "aliases": [
+      "npc-10",
+      "eko"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "43 tahun",
+    "role": "pengunjung festival",
+    "voiceCharacteristics": "Laki-laki · santai dan humoris · gerak terukur",
+    "stylePrompt": "Indonesian male character (Eko), mature adult 43 tahun old, role: pengunjung festival. Traits: santai dan humoris. Rhythm: terukur. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 41,
+    "name": "Fajar",
+    "assetId": "npc-11",
+    "aliases": [
+      "npc-11",
+      "fajar"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "50 tahun",
+    "role": "pengunjung festival",
+    "voiceCharacteristics": "Laki-laki · ramah dan terbuka · gerak aktif",
+    "stylePrompt": "Indonesian male character (Fajar), mature adult 50 tahun old, role: pengunjung festival. Traits: ramah dan terbuka. Rhythm: aktif. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 42,
+    "name": "Fitri",
+    "assetId": "npc-12",
+    "aliases": [
+      "npc-12",
+      "fitri"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "57 tahun",
+    "role": "pengunjung festival",
+    "voiceCharacteristics": "Perempuan · teliti dan disiplin · gerak sigap",
+    "stylePrompt": "Indonesian female character (Fitri), mature adult 57 tahun old, role: pengunjung festival. Traits: teliti dan disiplin. Rhythm: sigap. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 43,
+    "name": "Gilang",
+    "assetId": "npc-13",
+    "aliases": [
+      "npc-13",
+      "gilang"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "25 tahun",
+    "role": "panitia",
+    "voiceCharacteristics": "Laki-laki · berwibawa dan bijak · gerak ekspresif",
+    "stylePrompt": "Indonesian male character (Gilang), young adult 25 tahun old, role: panitia. Traits: berwibawa dan bijak. Rhythm: ekspresif. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 44,
+    "name": "Gita",
+    "assetId": "npc-14",
+    "aliases": [
+      "npc-14",
+      "gita"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "32 tahun",
+    "role": "panitia",
+    "voiceCharacteristics": "Perempuan · sabar dan hangat · gerak tenang",
+    "stylePrompt": "Indonesian female character (Gita), young adult 32 tahun old, role: panitia. Traits: sabar dan hangat. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 45,
+    "name": "Hana",
+    "assetId": "npc-15",
+    "aliases": [
+      "npc-15",
+      "hana"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "39 tahun",
+    "role": "panitia",
+    "voiceCharacteristics": "Perempuan · ceria dan ekspresif · gerak terukur",
+    "stylePrompt": "Indonesian female character (Hana), mature adult 39 tahun old, role: panitia. Traits: ceria dan ekspresif. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 46,
+    "name": "Hadi",
+    "assetId": "npc-16",
+    "aliases": [
+      "npc-16",
+      "hadi"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "46 tahun",
+    "role": "panitia",
+    "voiceCharacteristics": "Laki-laki · aktif dan spontan · gerak aktif",
+    "stylePrompt": "Indonesian male character (Hadi), mature adult 46 tahun old, role: panitia. Traits: aktif dan spontan. Rhythm: aktif. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 47,
+    "name": "Ilham",
+    "assetId": "npc-17",
+    "aliases": [
+      "npc-17",
+      "ilham"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "53 tahun",
+    "role": "panitia",
+    "voiceCharacteristics": "Laki-laki · sigap dan komunikatif · gerak sigap",
+    "stylePrompt": "Indonesian male character (Ilham), mature adult 53 tahun old, role: panitia. Traits: sigap dan komunikatif. Rhythm: sigap. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 48,
+    "name": "Indah",
+    "assetId": "npc-18",
+    "aliases": [
+      "npc-18",
+      "indah"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "21 tahun",
+    "role": "panitia",
+    "voiceCharacteristics": "Perempuan · tenang dan observatif · gerak ekspresif",
+    "stylePrompt": "Indonesian female character (Indah), young adult 21 tahun old, role: panitia. Traits: tenang dan observatif. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 49,
+    "name": "Jefri",
+    "assetId": "npc-19",
+    "aliases": [
+      "npc-19",
+      "jefri"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "28 tahun",
+    "role": "vendor UMKM",
+    "voiceCharacteristics": "Laki-laki · pemalu tetapi peduli · gerak tenang",
+    "stylePrompt": "Indonesian male character (Jefri), young adult 28 tahun old, role: vendor UMKM. Traits: pemalu tetapi peduli. Rhythm: tenang. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 50,
+    "name": "Jihan",
+    "assetId": "npc-20",
+    "aliases": [
+      "npc-20",
+      "jihan"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "35 tahun",
+    "role": "vendor UMKM",
+    "voiceCharacteristics": "Perempuan · santai dan humoris · gerak terukur",
+    "stylePrompt": "Indonesian female character (Jihan), young adult 35 tahun old, role: vendor UMKM. Traits: santai dan humoris. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 51,
+    "name": "Kirana",
+    "assetId": "npc-21",
+    "aliases": [
+      "npc-21",
+      "kirana"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "42 tahun",
+    "role": "vendor UMKM",
+    "voiceCharacteristics": "Perempuan · ramah dan terbuka · gerak aktif",
+    "stylePrompt": "Indonesian female character (Kirana), mature adult 42 tahun old, role: vendor UMKM. Traits: ramah dan terbuka. Rhythm: aktif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 52,
+    "name": "Kamal",
+    "assetId": "npc-22",
+    "aliases": [
+      "npc-22",
+      "kamal"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "49 tahun",
+    "role": "vendor UMKM",
+    "voiceCharacteristics": "Laki-laki · teliti dan disiplin · gerak sigap",
+    "stylePrompt": "Indonesian male character (Kamal), mature adult 49 tahun old, role: vendor UMKM. Traits: teliti dan disiplin. Rhythm: sigap. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 53,
+    "name": "Lukman",
+    "assetId": "npc-23",
+    "aliases": [
+      "npc-23",
+      "lukman"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "56 tahun",
+    "role": "vendor UMKM",
+    "voiceCharacteristics": "Laki-laki · berwibawa dan bijak · gerak ekspresif",
+    "stylePrompt": "Indonesian male character (Lukman), mature adult 56 tahun old, role: vendor UMKM. Traits: berwibawa dan bijak. Rhythm: ekspresif. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 54,
+    "name": "Lina",
+    "assetId": "npc-24",
+    "aliases": [
+      "npc-24",
+      "lina"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "24 tahun",
+    "role": "vendor UMKM",
+    "voiceCharacteristics": "Perempuan · sabar dan hangat · gerak tenang",
+    "stylePrompt": "Indonesian female character (Lina), young adult 24 tahun old, role: vendor UMKM. Traits: sabar dan hangat. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 55,
+    "name": "Miko",
+    "assetId": "npc-25",
+    "aliases": [
+      "npc-25",
+      "miko"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "12 tahun",
+    "role": "siswa",
+    "voiceCharacteristics": "Laki-laki · ceria dan ekspresif · gerak terukur",
+    "stylePrompt": "Indonesian male character (Miko), teen 12 tahun old, role: siswa. Traits: ceria dan ekspresif. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 56,
+    "name": "Maya",
+    "assetId": "npc-26",
+    "aliases": [
+      "npc-26",
+      "maya"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "13 tahun",
+    "role": "siswa",
+    "voiceCharacteristics": "Perempuan · aktif dan spontan · gerak aktif",
+    "stylePrompt": "Indonesian female character (Maya), teen 13 tahun old, role: siswa. Traits: aktif dan spontan. Rhythm: aktif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 57,
+    "name": "Nisa",
+    "assetId": "npc-27",
+    "aliases": [
+      "npc-27",
+      "nisa"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "14 tahun",
+    "role": "siswa",
+    "voiceCharacteristics": "Perempuan · sigap dan komunikatif · gerak sigap",
+    "stylePrompt": "Indonesian female character (Nisa), teen 14 tahun old, role: siswa. Traits: sigap dan komunikatif. Rhythm: sigap. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 58,
+    "name": "Naufal",
+    "assetId": "npc-28",
+    "aliases": [
+      "npc-28",
+      "naufal"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "15 tahun",
+    "role": "siswa",
+    "voiceCharacteristics": "Laki-laki · tenang dan observatif · gerak ekspresif",
+    "stylePrompt": "Indonesian male character (Naufal), teen 15 tahun old, role: siswa. Traits: tenang dan observatif. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 59,
+    "name": "Oki",
+    "assetId": "npc-29",
+    "aliases": [
+      "npc-29",
+      "oki"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "16 tahun",
+    "role": "siswa",
+    "voiceCharacteristics": "Laki-laki · pemalu tetapi peduli · gerak tenang",
+    "stylePrompt": "Indonesian male character (Oki), teen 16 tahun old, role: siswa. Traits: pemalu tetapi peduli. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 60,
+    "name": "Ocha",
+    "assetId": "npc-30",
+    "aliases": [
+      "npc-30",
+      "ocha"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "17 tahun",
+    "role": "siswa",
+    "voiceCharacteristics": "Perempuan · santai dan humoris · gerak terukur",
+    "stylePrompt": "Indonesian female character (Ocha), teen 17 tahun old, role: siswa. Traits: santai dan humoris. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 61,
+    "name": "Pras",
+    "assetId": "npc-31",
+    "aliases": [
+      "npc-31",
+      "pras"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "34 tahun",
+    "role": "penonton olahraga",
+    "voiceCharacteristics": "Laki-laki · ramah dan terbuka · gerak aktif",
+    "stylePrompt": "Indonesian male character (Pras), young adult 34 tahun old, role: penonton olahraga. Traits: ramah dan terbuka. Rhythm: aktif. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 62,
+    "name": "Putri",
+    "assetId": "npc-32",
+    "aliases": [
+      "npc-32",
+      "putri"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "41 tahun",
+    "role": "penonton olahraga",
+    "voiceCharacteristics": "Perempuan · teliti dan disiplin · gerak sigap",
+    "stylePrompt": "Indonesian female character (Putri), mature adult 41 tahun old, role: penonton olahraga. Traits: teliti dan disiplin. Rhythm: sigap. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 63,
+    "name": "Rani",
+    "assetId": "npc-33",
+    "aliases": [
+      "npc-33",
+      "rani"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "48 tahun",
+    "role": "penonton olahraga",
+    "voiceCharacteristics": "Perempuan · berwibawa dan bijak · gerak ekspresif",
+    "stylePrompt": "Indonesian female character (Rani), mature adult 48 tahun old, role: penonton olahraga. Traits: berwibawa dan bijak. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 64,
+    "name": "Rendi",
+    "assetId": "npc-34",
+    "aliases": [
+      "npc-34",
+      "rendi"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "55 tahun",
+    "role": "penonton olahraga",
+    "voiceCharacteristics": "Laki-laki · sabar dan hangat · gerak tenang",
+    "stylePrompt": "Indonesian male character (Rendi), mature adult 55 tahun old, role: penonton olahraga. Traits: sabar dan hangat. Rhythm: tenang. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 65,
+    "name": "Satrio",
+    "assetId": "npc-35",
+    "aliases": [
+      "npc-35",
+      "satrio"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "23 tahun",
+    "role": "penonton olahraga",
+    "voiceCharacteristics": "Laki-laki · ceria dan ekspresif · gerak terukur",
+    "stylePrompt": "Indonesian male character (Satrio), young adult 23 tahun old, role: penonton olahraga. Traits: ceria dan ekspresif. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 66,
+    "name": "Salsa",
+    "assetId": "npc-36",
+    "aliases": [
+      "npc-36",
+      "salsa"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "30 tahun",
+    "role": "penonton olahraga",
+    "voiceCharacteristics": "Perempuan · aktif dan spontan · gerak aktif",
+    "stylePrompt": "Indonesian female character (Salsa), young adult 30 tahun old, role: penonton olahraga. Traits: aktif dan spontan. Rhythm: aktif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 67,
+    "name": "Teguh",
+    "assetId": "npc-37",
+    "aliases": [
+      "npc-37",
+      "teguh"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "37 tahun",
+    "role": "peserta game",
+    "voiceCharacteristics": "Laki-laki · sigap dan komunikatif · gerak sigap",
+    "stylePrompt": "Indonesian male character (Teguh), young adult 37 tahun old, role: peserta game. Traits: sigap dan komunikatif. Rhythm: sigap. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 68,
+    "name": "Tari",
+    "assetId": "npc-38",
+    "aliases": [
+      "npc-38",
+      "tari"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "44 tahun",
+    "role": "peserta game",
+    "voiceCharacteristics": "Perempuan · tenang dan observatif · gerak ekspresif",
+    "stylePrompt": "Indonesian female character (Tari), mature adult 44 tahun old, role: peserta game. Traits: tenang dan observatif. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 69,
+    "name": "Ulya",
+    "assetId": "npc-39",
+    "aliases": [
+      "npc-39",
+      "ulya"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "51 tahun",
+    "role": "peserta game",
+    "voiceCharacteristics": "Perempuan · pemalu tetapi peduli · gerak tenang",
+    "stylePrompt": "Indonesian female character (Ulya), mature adult 51 tahun old, role: peserta game. Traits: pemalu tetapi peduli. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 70,
+    "name": "Umar",
+    "assetId": "npc-40",
+    "aliases": [
+      "npc-40",
+      "umar"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "19 tahun",
+    "role": "peserta game",
+    "voiceCharacteristics": "Laki-laki · santai dan humoris · gerak terukur",
+    "stylePrompt": "Indonesian male character (Umar), young adult 19 tahun old, role: peserta game. Traits: santai dan humoris. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 71,
+    "name": "Vicky",
+    "assetId": "npc-41",
+    "aliases": [
+      "npc-41",
+      "vicky"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "26 tahun",
+    "role": "peserta game",
+    "voiceCharacteristics": "Laki-laki · ramah dan terbuka · gerak aktif",
+    "stylePrompt": "Indonesian male character (Vicky), young adult 26 tahun old, role: peserta game. Traits: ramah dan terbuka. Rhythm: aktif. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 72,
+    "name": "Vera",
+    "assetId": "npc-42",
+    "aliases": [
+      "npc-42",
+      "vera"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "33 tahun",
+    "role": "peserta game",
+    "voiceCharacteristics": "Perempuan · teliti dan disiplin · gerak sigap",
+    "stylePrompt": "Indonesian female character (Vera), young adult 33 tahun old, role: peserta game. Traits: teliti dan disiplin. Rhythm: sigap. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 73,
+    "name": "Wahyu",
+    "assetId": "npc-43",
+    "aliases": [
+      "npc-43",
+      "wahyu"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "40 tahun",
+    "role": "warga",
+    "voiceCharacteristics": "Laki-laki · berwibawa dan bijak · gerak ekspresif",
+    "stylePrompt": "Indonesian male character (Wahyu), mature adult 40 tahun old, role: warga. Traits: berwibawa dan bijak. Rhythm: ekspresif. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 74,
+    "name": "Wulan",
+    "assetId": "npc-44",
+    "aliases": [
+      "npc-44",
+      "wulan"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "47 tahun",
+    "role": "warga",
+    "voiceCharacteristics": "Perempuan · sabar dan hangat · gerak tenang",
+    "stylePrompt": "Indonesian female character (Wulan), mature adult 47 tahun old, role: warga. Traits: sabar dan hangat. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 75,
+    "name": "Yuni",
+    "assetId": "npc-45",
+    "aliases": [
+      "npc-45",
+      "yuni"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "54 tahun",
+    "role": "warga",
+    "voiceCharacteristics": "Perempuan · ceria dan ekspresif · gerak terukur",
+    "stylePrompt": "Indonesian female character (Yuni), mature adult 54 tahun old, role: warga. Traits: ceria dan ekspresif. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 76,
+    "name": "Yusuf",
+    "assetId": "npc-46",
+    "aliases": [
+      "npc-46",
+      "yusuf"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "22 tahun",
+    "role": "warga",
+    "voiceCharacteristics": "Laki-laki · aktif dan spontan · gerak aktif",
+    "stylePrompt": "Indonesian male character (Yusuf), young adult 22 tahun old, role: warga. Traits: aktif dan spontan. Rhythm: aktif. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 77,
+    "name": "Zaki",
+    "assetId": "npc-47",
+    "aliases": [
+      "npc-47",
+      "zaki"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "29 tahun",
+    "role": "warga",
+    "voiceCharacteristics": "Laki-laki · sigap dan komunikatif · gerak sigap",
+    "stylePrompt": "Indonesian male character (Zaki), young adult 29 tahun old, role: warga. Traits: sigap dan komunikatif. Rhythm: sigap. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 78,
+    "name": "Zahra",
+    "assetId": "npc-48",
+    "aliases": [
+      "npc-48",
+      "zahra"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "36 tahun",
+    "role": "warga",
+    "voiceCharacteristics": "Perempuan · tenang dan observatif · gerak ekspresif",
+    "stylePrompt": "Indonesian female character (Zahra), young adult 36 tahun old, role: warga. Traits: tenang dan observatif. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 79,
+    "name": "Aisyah",
+    "assetId": "srt-wedding-049",
+    "aliases": [
+      "srt-wedding-049",
+      "aisyah"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "26 tahun",
+    "role": "Pengantin wanita",
+    "voiceCharacteristics": "Perempuan · pemalu tetapi peduli · gerak tenang",
+    "stylePrompt": "Very soft, shy, delicate, sweet 26-year-old Indonesian bride (Aisyah), gentle airy unhurried feminine voice."
+  },
+  {
+    "no": 80,
+    "name": "Arif",
+    "assetId": "srt-wedding-050",
+    "aliases": [
+      "srt-wedding-050",
+      "arif"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "29 tahun",
+    "role": "Pengantin pria",
+    "voiceCharacteristics": "Laki-laki · santai dan humoris · gerak terukur",
+    "stylePrompt": "Indonesian male character, relaxed warm humorous 29-year-old Indonesian groom (Arif), friendly easygoing slightly deeper adult male voice distinct from younger boys."
+  },
+  {
+    "no": 81,
+    "name": "Bunga",
+    "assetId": "srt-wedding-051",
+    "aliases": [
+      "srt-wedding-051",
+      "bunga"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "57 tahun",
+    "role": "Ibu pengantin",
+    "voiceCharacteristics": "Perempuan · ramah dan terbuka · gerak aktif",
+    "stylePrompt": "Indonesian female character (Bunga), mature adult 57 tahun old, role: Ibu pengantin. Traits: ramah dan terbuka. Rhythm: aktif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 82,
+    "name": "Beny",
+    "assetId": "srt-wedding-052",
+    "aliases": [
+      "srt-wedding-052",
+      "beny"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "25 tahun",
+    "role": "Ayah pengantin",
+    "voiceCharacteristics": "Laki-laki · teliti dan disiplin · gerak sigap",
+    "stylePrompt": "Indonesian  character,  role: Ayah pengantin (data age 25, vocal proposal slightly mature steady tone if portraying father)."
+  },
+  {
+    "no": 83,
+    "name": "Dian",
+    "assetId": "srt-wedding-053",
+    "aliases": [
+      "srt-wedding-053",
+      "dian"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "32 tahun",
+    "role": "Pendamping wanita",
+    "voiceCharacteristics": "Perempuan · berwibawa dan bijak · gerak ekspresif",
+    "stylePrompt": "Indonesian female character (Dian), young adult 32 tahun old, role: Pendamping wanita. Traits: berwibawa dan bijak. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 84,
+    "name": "Deni",
+    "assetId": "srt-wedding-054",
+    "aliases": [
+      "srt-wedding-054",
+      "deni"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "39 tahun",
+    "role": "Pendamping pria",
+    "voiceCharacteristics": "Laki-laki · sabar dan hangat · gerak tenang",
+    "stylePrompt": "Indonesian male character (Deni), mature adult 39 tahun old, role: Pendamping pria. Traits: sabar dan hangat. Rhythm: tenang. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 85,
+    "name": "Farah",
+    "assetId": "srt-wedding-055",
+    "aliases": [
+      "srt-wedding-055",
+      "farah"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "46 tahun",
+    "role": "Fotografer resepsi",
+    "voiceCharacteristics": "Perempuan · ceria dan ekspresif · gerak terukur",
+    "stylePrompt": "Indonesian female character (Farah), mature adult 46 tahun old, role: Fotografer resepsi. Traits: ceria dan ekspresif. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 86,
+    "name": "Fauzan",
+    "assetId": "srt-wedding-056",
+    "aliases": [
+      "srt-wedding-056",
+      "fauzan"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "53 tahun",
+    "role": "Videografer",
+    "voiceCharacteristics": "Laki-laki · aktif dan spontan · gerak aktif",
+    "stylePrompt": "Indonesian male character (Fauzan), mature adult 53 tahun old, role: Videografer. Traits: aktif dan spontan. Rhythm: aktif. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 87,
+    "name": "Hesti",
+    "assetId": "srt-wedding-057",
+    "aliases": [
+      "srt-wedding-057",
+      "hesti"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "21 tahun",
+    "role": "MC resepsi",
+    "voiceCharacteristics": "Perempuan · sigap dan komunikatif · gerak sigap",
+    "stylePrompt": "Indonesian female character (Hesti), young adult 21 tahun old, role: MC resepsi. Traits: sigap dan komunikatif. Rhythm: sigap. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 88,
+    "name": "Halim",
+    "assetId": "srt-wedding-058",
+    "aliases": [
+      "srt-wedding-058",
+      "halim"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "28 tahun",
+    "role": "Petugas katering",
+    "voiceCharacteristics": "Laki-laki · tenang dan observatif · gerak ekspresif",
+    "stylePrompt": "Indonesian male character (Halim), young adult 28 tahun old, role: Petugas katering. Traits: tenang dan observatif. Rhythm: ekspresif. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 89,
+    "name": "Intan",
+    "assetId": "srt-wedding-059",
+    "aliases": [
+      "srt-wedding-059",
+      "intan"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "35 tahun",
+    "role": "Tamu keluarga",
+    "voiceCharacteristics": "Perempuan · pemalu tetapi peduli · gerak tenang",
+    "stylePrompt": "Indonesian female character (Intan), young adult 35 tahun old, role: Tamu keluarga. Traits: pemalu tetapi peduli. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 90,
+    "name": "Jaya",
+    "assetId": "srt-wedding-060",
+    "aliases": [
+      "srt-wedding-060",
+      "jaya"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "42 tahun",
+    "role": "Petugas buku tamu",
+    "voiceCharacteristics": "Laki-laki · santai dan humoris · gerak terukur",
+    "stylePrompt": "Indonesian male character (Jaya), mature adult 42 tahun old, role: Petugas buku tamu. Traits: santai dan humoris. Rhythm: terukur. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 91,
+    "name": "Juwita",
+    "assetId": "srt-event-061",
+    "aliases": [
+      "srt-event-061",
+      "juwita"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "49 tahun",
+    "role": "Pembicara",
+    "voiceCharacteristics": "Perempuan · ramah dan terbuka · gerak aktif",
+    "stylePrompt": "Indonesian female character (Juwita), mature adult 49 tahun old, role: Pembicara. Traits: ramah dan terbuka. Rhythm: aktif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 92,
+    "name": "Kris",
+    "assetId": "srt-event-062",
+    "aliases": [
+      "srt-event-062",
+      "kris"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "56 tahun",
+    "role": "MC event",
+    "voiceCharacteristics": "Laki-laki · teliti dan disiplin · gerak sigap",
+    "stylePrompt": "Indonesian male character (Kris), mature adult 56 tahun old, role: MC event. Traits: teliti dan disiplin. Rhythm: sigap. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 93,
+    "name": "Lestari",
+    "assetId": "srt-event-063",
+    "aliases": [
+      "srt-event-063",
+      "lestari"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "24 tahun",
+    "role": "Operator LED",
+    "voiceCharacteristics": "Perempuan · berwibawa dan bijak · gerak ekspresif",
+    "stylePrompt": "Indonesian female character (Lestari), young adult 24 tahun old, role: Operator LED. Traits: berwibawa dan bijak. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 94,
+    "name": "Maman",
+    "assetId": "srt-event-064",
+    "aliases": [
+      "srt-event-064",
+      "maman"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "31 tahun",
+    "role": "Teknisi audio",
+    "voiceCharacteristics": "Laki-laki · sabar dan hangat · gerak tenang",
+    "stylePrompt": "Indonesian male character (Maman), young adult 31 tahun old, role: Teknisi audio. Traits: sabar dan hangat. Rhythm: tenang. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 95,
+    "name": "Melati",
+    "assetId": "srt-event-065",
+    "aliases": [
+      "srt-event-065",
+      "melati"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "38 tahun",
+    "role": "Petugas registrasi",
+    "voiceCharacteristics": "Perempuan · ceria dan ekspresif · gerak terukur",
+    "stylePrompt": "Indonesian female character (Melati), mature adult 38 tahun old, role: Petugas registrasi. Traits: ceria dan ekspresif. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 96,
+    "name": "Rizal",
+    "assetId": "srt-event-066",
+    "aliases": [
+      "srt-event-066",
+      "rizal"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "45 tahun",
+    "role": "Fotografer event",
+    "voiceCharacteristics": "Laki-laki · aktif dan spontan · gerak aktif",
+    "stylePrompt": "Indonesian male character (Rizal), mature adult 45 tahun old, role: Fotografer event. Traits: aktif dan spontan. Rhythm: aktif. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 97,
+    "name": "Nadia",
+    "assetId": "srt-event-067",
+    "aliases": [
+      "srt-event-067",
+      "nadia"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "52 tahun",
+    "role": "Videografer event",
+    "voiceCharacteristics": "Perempuan · sigap dan komunikatif · gerak sigap",
+    "stylePrompt": "Indonesian female character (Nadia), mature adult 52 tahun old, role: Videografer event. Traits: sigap dan komunikatif. Rhythm: sigap. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 98,
+    "name": "Surya",
+    "assetId": "srt-event-068",
+    "aliases": [
+      "srt-event-068",
+      "surya"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "20 tahun",
+    "role": "Koordinator panggung",
+    "voiceCharacteristics": "Laki-laki · tenang dan observatif · gerak ekspresif",
+    "stylePrompt": "Indonesian male character (Surya), young adult 20 tahun old, role: Koordinator panggung. Traits: tenang dan observatif. Rhythm: ekspresif. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 99,
+    "name": "Ratna",
+    "assetId": "srt-event-069",
+    "aliases": [
+      "srt-event-069",
+      "ratna"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "27 tahun",
+    "role": "Pengunjung VIP",
+    "voiceCharacteristics": "Perempuan · pemalu tetapi peduli · gerak tenang",
+    "stylePrompt": "Indonesian female character (Ratna), young adult 27 tahun old, role: Pengunjung VIP. Traits: pemalu tetapi peduli. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 100,
+    "name": "Taufik",
+    "assetId": "srt-event-070",
+    "aliases": [
+      "srt-event-070",
+      "taufik"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "34 tahun",
+    "role": "Peserta seminar",
+    "voiceCharacteristics": "Laki-laki · santai dan humoris · gerak terukur",
+    "stylePrompt": "Indonesian male character (Taufik), young adult 34 tahun old, role: Peserta seminar. Traits: santai dan humoris. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 101,
+    "name": "Sinta",
+    "assetId": "srt-event-071",
+    "aliases": [
+      "srt-event-071",
+      "sinta"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "41 tahun",
+    "role": "Petugas keamanan",
+    "voiceCharacteristics": "Perempuan · ramah dan terbuka · gerak aktif",
+    "stylePrompt": "Indonesian female character (Sinta), mature adult 41 tahun old, role: Petugas keamanan. Traits: ramah dan terbuka. Rhythm: aktif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 102,
+    "name": "Udin",
+    "assetId": "srt-event-072",
+    "aliases": [
+      "srt-event-072",
+      "udin"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "48 tahun",
+    "role": "Petugas booth",
+    "voiceCharacteristics": "Laki-laki · teliti dan disiplin · gerak sigap",
+    "stylePrompt": "Indonesian male character (Udin), mature adult 48 tahun old, role: Petugas booth. Traits: teliti dan disiplin. Rhythm: sigap. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 103,
+    "name": "Tasya",
+    "assetId": "srt-youth-073",
+    "aliases": [
+      "srt-youth-073",
+      "tasya"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "13 tahun",
+    "role": "Anak tamu",
+    "voiceCharacteristics": "Perempuan · berwibawa dan bijak · gerak ekspresif",
+    "stylePrompt": "Indonesian female character (Tasya), teen 13 tahun old, role: Anak tamu. Traits: berwibawa dan bijak. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 104,
+    "name": "Wira",
+    "assetId": "srt-youth-074",
+    "aliases": [
+      "srt-youth-074",
+      "wira"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "14 tahun",
+    "role": "Anak tamu",
+    "voiceCharacteristics": "Laki-laki · sabar dan hangat · gerak tenang",
+    "stylePrompt": "Indonesian male character (Wira), teen 14 tahun old, role: Anak tamu. Traits: sabar dan hangat. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 105,
+    "name": "Utami",
+    "assetId": "srt-youth-075",
+    "aliases": [
+      "srt-youth-075",
+      "utami"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "15 tahun",
+    "role": "Pelajar",
+    "voiceCharacteristics": "Perempuan · ceria dan ekspresif · gerak terukur",
+    "stylePrompt": "Indonesian female character (Utami), teen 15 tahun old, role: Pelajar. Traits: ceria dan ekspresif. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 106,
+    "name": "Yudi",
+    "assetId": "srt-youth-076",
+    "aliases": [
+      "srt-youth-076",
+      "yudi"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "16 tahun",
+    "role": "Pelajar",
+    "voiceCharacteristics": "Laki-laki · aktif dan spontan · gerak aktif",
+    "stylePrompt": "Indonesian male character (Yudi), teen 16 tahun old, role: Pelajar. Traits: aktif dan spontan. Rhythm: aktif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 107,
+    "name": "Widya",
+    "assetId": "srt-youth-077",
+    "aliases": [
+      "srt-youth-077",
+      "widya"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "17 tahun",
+    "role": "Remaja",
+    "voiceCharacteristics": "Perempuan · sigap dan komunikatif · gerak sigap",
+    "stylePrompt": "Indonesian female character (Widya), teen 17 tahun old, role: Remaja. Traits: sigap dan komunikatif. Rhythm: sigap. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 108,
+    "name": "Zain",
+    "assetId": "srt-youth-078",
+    "aliases": [
+      "srt-youth-078",
+      "zain"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "7 tahun",
+    "role": "Remaja",
+    "voiceCharacteristics": "Laki-laki · tenang dan observatif · gerak ekspresif",
+    "stylePrompt": "Indonesian male character (Zain), child 7 tahun old, role: Remaja. Traits: tenang dan observatif. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 109,
+    "name": "Yasmin",
+    "assetId": "srt-youth-079",
+    "aliases": [
+      "srt-youth-079",
+      "yasmin"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "8 tahun",
+    "role": "Anak tamu",
+    "voiceCharacteristics": "Perempuan · pemalu tetapi peduli · gerak tenang",
+    "stylePrompt": "Indonesian female character (Yasmin), child 8 tahun old, role: Anak tamu. Traits: pemalu tetapi peduli. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 110,
+    "name": "Agung",
+    "assetId": "srt-youth-080",
+    "aliases": [
+      "srt-youth-080",
+      "agung"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "9 tahun",
+    "role": "Anak tamu",
+    "voiceCharacteristics": "Laki-laki · santai dan humoris · gerak terukur",
+    "stylePrompt": "Indonesian male character (Agung), child 9 tahun old, role: Anak tamu. Traits: santai dan humoris. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 111,
+    "name": "Ziva",
+    "assetId": "srt-youth-081",
+    "aliases": [
+      "srt-youth-081",
+      "ziva"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "10 tahun",
+    "role": "Pelajar",
+    "voiceCharacteristics": "Perempuan · ramah dan terbuka · gerak aktif",
+    "stylePrompt": "Indonesian female character (Ziva), child 10 tahun old, role: Pelajar. Traits: ramah dan terbuka. Rhythm: aktif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 112,
+    "name": "Rafi",
+    "assetId": "srt-youth-082",
+    "aliases": [
+      "srt-youth-082",
+      "rafi"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "11 tahun",
+    "role": "Pelajar",
+    "voiceCharacteristics": "Laki-laki · teliti dan disiplin · gerak sigap",
+    "stylePrompt": "Indonesian male character (Rafi), child 11 tahun old, role: Pelajar. Traits: teliti dan disiplin. Rhythm: sigap. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 113,
+    "name": "Alma",
+    "assetId": "srt-youth-083",
+    "aliases": [
+      "srt-youth-083",
+      "alma"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "12 tahun",
+    "role": "Remaja",
+    "voiceCharacteristics": "Perempuan · berwibawa dan bijak · gerak ekspresif",
+    "stylePrompt": "Indonesian female character (Alma), teen 12 tahun old, role: Remaja. Traits: berwibawa dan bijak. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 114,
+    "name": "Dimas",
+    "assetId": "srt-youth-084",
+    "aliases": [
+      "srt-youth-084",
+      "dimas"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "13 tahun",
+    "role": "Remaja",
+    "voiceCharacteristics": "Laki-laki · sabar dan hangat · gerak tenang",
+    "stylePrompt": "Indonesian male character (Dimas), teen 13 tahun old, role: Remaja. Traits: sabar dan hangat. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 115,
+    "name": "Nabila",
+    "assetId": "srt-senior-085",
+    "aliases": [
+      "srt-senior-085",
+      "nabila"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "77 tahun",
+    "role": "Nenek tamu",
+    "voiceCharacteristics": "Perempuan · ceria dan ekspresif · gerak terukur",
+    "stylePrompt": "Indonesian female character (Nabila), senior 77 tahun old, role: Nenek tamu. Traits: ceria dan ekspresif. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 116,
+    "name": "Andra",
+    "assetId": "srt-senior-086",
+    "aliases": [
+      "srt-senior-086",
+      "andra"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "61 tahun",
+    "role": "Kakek tamu",
+    "voiceCharacteristics": "Laki-laki · aktif dan spontan · gerak aktif",
+    "stylePrompt": "Indonesian male character (Andra), senior 61 tahun old, role: Kakek tamu. Traits: aktif dan spontan. Rhythm: aktif. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 117,
+    "name": "Rara",
+    "assetId": "srt-senior-087",
+    "aliases": [
+      "srt-senior-087",
+      "rara"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "62 tahun",
+    "role": "Tokoh masyarakat",
+    "voiceCharacteristics": "Perempuan · sigap dan komunikatif · gerak sigap",
+    "stylePrompt": "Indonesian female character (Rara), senior 62 tahun old, role: Tokoh masyarakat. Traits: sigap dan komunikatif. Rhythm: sigap. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 118,
+    "name": "Reza",
+    "assetId": "srt-senior-088",
+    "aliases": [
+      "srt-senior-088",
+      "reza"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "63 tahun",
+    "role": "Ayah keluarga",
+    "voiceCharacteristics": "Laki-laki · tenang dan observatif · gerak ekspresif",
+    "stylePrompt": "Indonesian male character (Reza), senior 63 tahun old, role: Ayah keluarga. Traits: tenang dan observatif. Rhythm: ekspresif. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 119,
+    "name": "Ningrum",
+    "assetId": "srt-senior-089",
+    "aliases": [
+      "srt-senior-089",
+      "ningrum"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "64 tahun",
+    "role": "Nenek pengunjung",
+    "voiceCharacteristics": "Perempuan · pemalu tetapi peduli · gerak tenang",
+    "stylePrompt": "Indonesian female character (Ningrum), senior 64 tahun old, role: Nenek pengunjung. Traits: pemalu tetapi peduli. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 120,
+    "name": "Irfan",
+    "assetId": "srt-senior-090",
+    "aliases": [
+      "srt-senior-090",
+      "irfan"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "65 tahun",
+    "role": "Kakek pengunjung",
+    "voiceCharacteristics": "Laki-laki · santai dan humoris · gerak terukur",
+    "stylePrompt": "Indonesian male character (Irfan), senior 65 tahun old, role: Kakek pengunjung. Traits: santai dan humoris. Rhythm: terukur. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 121,
+    "name": "Kiki",
+    "assetId": "srt-senior-091",
+    "aliases": [
+      "srt-senior-091",
+      "kiki"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "66 tahun",
+    "role": "Pensiunan",
+    "voiceCharacteristics": "Perempuan · ramah dan terbuka · gerak aktif",
+    "stylePrompt": "Indonesian female character (Kiki), senior 66 tahun old, role: Pensiunan. Traits: ramah dan terbuka. Rhythm: aktif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 122,
+    "name": "Rizky",
+    "assetId": "srt-senior-092",
+    "aliases": [
+      "srt-senior-092",
+      "rizky"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "67 tahun",
+    "role": "Sesepuh keluarga",
+    "voiceCharacteristics": "Laki-laki · teliti dan disiplin · gerak sigap",
+    "stylePrompt": "Indonesian male character (Rizky), senior 67 tahun old, role: Sesepuh keluarga. Traits: teliti dan disiplin. Rhythm: sigap. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 123,
+    "name": "Rina",
+    "assetId": "srt-profession-093",
+    "aliases": [
+      "srt-profession-093",
+      "rina"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "39 tahun",
+    "role": "Dokter",
+    "voiceCharacteristics": "Perempuan · berwibawa dan bijak · gerak ekspresif",
+    "stylePrompt": "Indonesian female character (Rina), mature adult 39 tahun old, role: Dokter. Traits: berwibawa dan bijak. Rhythm: ekspresif. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 124,
+    "name": "Hasan",
+    "assetId": "srt-profession-094",
+    "aliases": [
+      "srt-profession-094",
+      "hasan"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "46 tahun",
+    "role": "Perawat",
+    "voiceCharacteristics": "Laki-laki · sabar dan hangat · gerak tenang",
+    "stylePrompt": "Indonesian male character (Hasan), mature adult 46 tahun old, role: Perawat. Traits: sabar dan hangat. Rhythm: tenang. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 125,
+    "name": "Ayu",
+    "assetId": "srt-profession-095",
+    "aliases": [
+      "srt-profession-095",
+      "ayu"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "53 tahun",
+    "role": "Guru",
+    "voiceCharacteristics": "Perempuan · ceria dan ekspresif · gerak terukur",
+    "stylePrompt": "Indonesian female character (Ayu), mature adult 53 tahun old, role: Guru. Traits: ceria dan ekspresif. Rhythm: terukur. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 126,
+    "name": "Firman",
+    "assetId": "srt-profession-096",
+    "aliases": [
+      "srt-profession-096",
+      "firman"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "21 tahun",
+    "role": "Petugas restoran",
+    "voiceCharacteristics": "Laki-laki · aktif dan spontan · gerak aktif",
+    "stylePrompt": "Indonesian male character (Firman), young adult 21 tahun old, role: Petugas restoran. Traits: aktif dan spontan. Rhythm: aktif. Natural conversational Indonesian acting, clear confident projecting energy."
+  },
+  {
+    "no": 127,
+    "name": "Suci",
+    "assetId": "srt-profession-097",
+    "aliases": [
+      "srt-profession-097",
+      "suci"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "28 tahun",
+    "role": "Kurir",
+    "voiceCharacteristics": "Perempuan · sigap dan komunikatif · gerak sigap",
+    "stylePrompt": "Indonesian female character (Suci), young adult 28 tahun old, role: Kurir. Traits: sigap dan komunikatif. Rhythm: sigap. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 128,
+    "name": "Tomi",
+    "assetId": "srt-profession-098",
+    "aliases": [
+      "srt-profession-098",
+      "tomi"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "35 tahun",
+    "role": "Petugas kebersihan",
+    "voiceCharacteristics": "Laki-laki · tenang dan observatif · gerak ekspresif",
+    "stylePrompt": "Indonesian male character (Tomi), young adult 35 tahun old, role: Petugas kebersihan. Traits: tenang dan observatif. Rhythm: ekspresif. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  },
+  {
+    "no": 129,
+    "name": "Rosa",
+    "assetId": "srt-profession-099",
+    "aliases": [
+      "srt-profession-099",
+      "rosa"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "42 tahun",
+    "role": "Petugas parkir",
+    "voiceCharacteristics": "Perempuan · pemalu tetapi peduli · gerak tenang",
+    "stylePrompt": "Indonesian female character (Rosa), mature adult 42 tahun old, role: Petugas parkir. Traits: pemalu tetapi peduli. Rhythm: tenang. Natural conversational Indonesian acting."
+  },
+  {
+    "no": 130,
+    "name": "Dion",
+    "assetId": "srt-profession-100",
+    "aliases": [
+      "srt-profession-100",
+      "dion"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "49 tahun",
+    "role": "Pedagang",
+    "voiceCharacteristics": "Laki-laki · santai dan humoris · gerak terukur",
+    "stylePrompt": "Indonesian male character (Dion), mature adult 49 tahun old, role: Pedagang. Traits: santai dan humoris. Rhythm: terukur. Natural conversational Indonesian acting, calm warm grounded tone (never booming)."
+  }
+]

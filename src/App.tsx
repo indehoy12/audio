@@ -20,7 +20,8 @@ import {
   VOCAL_CUES,
   VOICE_PROFILES,
 } from './data/presets';
-import { buildFull30CastScript, findMysteryCharacter } from './data/mysteryCast';
+import { buildFull48CastScript, findDuniaNayaCharacter } from './data/duniaNayaCast';
+import { buildSrtCore30Script, findSrtCharacter } from './data/srt130Cast';
 import {
   AppView,
   AudioTake,
@@ -28,7 +29,6 @@ import {
   DialogueSpeaker,
   ScriptTemplate,
   StorytellerVoiceKey,
-  StudioMode,
   VoiceGender,
 } from './types/audio';
 import {
@@ -46,23 +46,41 @@ import {
   formatDialogueToScript,
   hasExplicitSpeakerLabels,
   MultiNarratorKey,
+  MultiProjectId,
   parseScreenplayText,
 } from './utils/scriptParser';
 
+type StudioTab = 'srt' | 'naya' | 'single';
+
+interface AiCastSnapshot {
+  scriptSnapshot: string;
+  narratorSnapshot: MultiNarratorKey;
+  speakers: DialogueSpeaker[];
+  lines: DialogueLine[];
+}
+
 const SINGLE_TEMPLATES = SCRIPT_TEMPLATES.filter((t) => t.mode === 'single');
-const MULTI_TEMPLATES = SCRIPT_TEMPLATES.filter(
-  (t) => t.mode === 'dialogue' && t.category === 'Misteri Sekolah'
+const NAYA_TEMPLATES = SCRIPT_TEMPLATES.filter(
+  (t) => t.mode === 'dialogue' && t.category === 'Dunia Naya'
+);
+const SRT_TEMPLATES = SCRIPT_TEMPLATES.filter(
+  (t) => t.mode === 'dialogue' && t.category === 'SRT Kacaurus'
 );
 const DEFAULT_SINGLE_TEMPLATE = SINGLE_TEMPLATES[0];
-const DEFAULT_MYSTERY_TEMPLATE = MULTI_TEMPLATES[0];
 
-const DEFAULT_SCRIPT_TEXT = `narator : Sore itu koridor sekolah mulai sepi, tapi pintu loker nomor tujuh di dekat ruang arsip justru terbuka sendiri.
-bimo : Tunggu. Ada satu hal yang belum kita periksa.
-lani : Mo, coba lihat dari sisi yang lain. Di engselnya ada bekas cat biru yang masih baru.
-dito : Kalau ini misteri, kenapa aku yang lapar?
-pak_guru : Selama Bapak mengajar di sini, ruang arsip itu selalu menyimpan cerita menarik.
-bu_dokter : Tenang, jangan terlalu tegang. Duduk sebentar dan minum air hangat dulu, ya.
-mbak koki : <laugh> Nah, kalau Dito sudah mampir ke kantin, berarti misterinya lagi istirahat makan siang!`;
+const DEFAULT_NAYA_SCRIPT = `narator : Pagi itu di halaman sekolah, Naya sudah berlari sambil menenteng tas gambar yang resletingnya setengah terbuka.
+naya : Aurel! Tunggu dulu, kok pensil penghapusku malah jadi ada dua di tas?
+aurel : Coba kita urutkan pelan-pelan ya, Nay. Tadi terakhir kamu buka tas di mana?
+raka : Santai aja, Nay. Soal cari alasan masuk akal atau trik rapi, aku ahlinya!
+bu ratih : Anak-anak, sebelum pelajaran dimulai, mari kita cek lagi jadwal piket kelas lima hari ini.
+pak joko : Hati-hati nyebrangnya ya, Nak. Kalau sepeda rodanya kempes, bawa saja ke dekat pos.`;
+
+const DEFAULT_SRT_SCRIPT = `narator : Pagi itu di area acara SRT Studio, seluruh tim inti sudah sibuk bersiap sebelum tamu pertama tiba.
+hoodie-merah : Tenang, setiap kendala teknis pasti ada jalan keluarnya. Mari kita cek satu per satu!
+pak-arman : Rangka tenda dan jalur listrik utama sudah aman, tinggal uji lampu panggung sekali lagi.
+sari : Siap, saya sudah ambil posisi kamera di sisi kiri supaya momen pembukaan tertangkap semua.
+naya : Daftar tamu VIP juga sudah rapi, tinggal menunggu aba-aba dari Dito di belakang panggung.
+dito : Selamat datang semuanya! Hari ini acaranya bakal seru dan penuh kejutan!`;
 
 function ensureSpeakerStyle(
   rawStyle: string,
@@ -85,14 +103,35 @@ function ensureSpeakerStyle(
 
 export default function App() {
   const [activeView, setActiveView] = useState<AppView>('studio');
-  const [mode, setMode] = useState<StudioMode>('dialogue');
+  // Default focus on Studio 2 (SRT 130 Kacaurus V8.0) per user request
+  const [studioTab, setStudioTab] = useState<StudioTab>('srt');
+  const [castInitialProject, setCastInitialProject] =
+    useState<MultiProjectId>('srt');
 
-  // Shared title
-  const [scriptTitle, setScriptTitle] = useState<string>(
-    DEFAULT_MYSTERY_TEMPLATE?.title ?? 'Misteri Loker Nomor Tujuh'
+  // Studio 1 state — Cerita Dunia Naya (47 karakter + 1 Narator)
+  const [nayaTitle, setNayaTitle] = useState<string>(
+    NAYA_TEMPLATES[0]?.title ?? 'Pagi Seru di Kelas Lima'
   );
+  const [nayaScript, setNayaScript] = useState<string>(DEFAULT_NAYA_SCRIPT);
+  const [nayaNarrator, setNayaNarrator] =
+    useState<MultiNarratorKey>('sedang_tenang');
+  const [nayaAiCast, setNayaAiCast] = useState<AiCastSnapshot | null>(null);
+
+  // Studio 2 state — SRT Kacaurus V8.0 (130 karakter + 1 Narator)
+  const [srtTitle, setSrtTitle] = useState<string>(
+    SRT_TEMPLATES[0]?.title ?? 'Koordinasi Tim Si Hoodie Merah'
+  );
+  const [srtScript, setSrtScript] = useState<string>(DEFAULT_SRT_SCRIPT);
+  const [srtNarrator, setSrtNarrator] =
+    useState<MultiNarratorKey>('sedang_tenang');
+  const [srtAiCast, setSrtAiCast] = useState<AiCastSnapshot | null>(null);
+
+  const [showParsedLines, setShowParsedLines] = useState<boolean>(false);
 
   // Single-speaker storyteller state (Arga, Sari, Nadia 5 SD, etc.)
+  const [singleTitle, setSingleTitle] = useState<string>(
+    DEFAULT_SINGLE_TEMPLATE?.title ?? 'Cerita Pencerita Tunggal'
+  );
   const [singleText, setSingleText] = useState<string>(
     DEFAULT_SINGLE_TEMPLATE?.singleConfig?.text ?? ''
   );
@@ -112,18 +151,6 @@ export default function App() {
   const previewCacheRef = useRef<
     Map<StorytellerVoiceKey, { audioBase64: string; mimeType: string }>
   >(new Map());
-
-  // Simple Multi-Karakter (30 Karakter Misteri Sekolah) state
-  const [rawScript, setRawScript] = useState<string>(DEFAULT_SCRIPT_TEXT);
-  const [narratorVoice, setNarratorVoice] =
-    useState<MultiNarratorKey>('sedang_tenang');
-  const [lastAiCast, setLastAiCast] = useState<{
-    scriptSnapshot: string;
-    narratorSnapshot: MultiNarratorKey;
-    speakers: DialogueSpeaker[];
-    lines: DialogueLine[];
-  } | null>(null);
-  const [showParsedLines, setShowParsedLines] = useState<boolean>(false);
 
   // Audio playback & history state
   const [takes, setTakes] = useState<AudioTake[]>([]);
@@ -148,6 +175,40 @@ export default function App() {
     };
   }, []);
 
+  const isSingle = studioTab === 'single';
+  const activeProject: MultiProjectId = studioTab === 'naya' ? 'naya' : 'srt';
+
+  const currentTitle =
+    studioTab === 'single'
+      ? singleTitle
+      : studioTab === 'naya'
+        ? nayaTitle
+        : srtTitle;
+
+  const setCurrentTitle = (val: string) => {
+    if (studioTab === 'single') setSingleTitle(val);
+    else if (studioTab === 'naya') setNayaTitle(val);
+    else setSrtTitle(val);
+  };
+
+  const currentScript = studioTab === 'naya' ? nayaScript : srtScript;
+  const setCurrentScript = (val: string) => {
+    if (studioTab === 'naya') setNayaScript(val);
+    else setSrtScript(val);
+  };
+
+  const currentNarrator = studioTab === 'naya' ? nayaNarrator : srtNarrator;
+  const setCurrentNarrator = (val: MultiNarratorKey) => {
+    if (studioTab === 'naya') setNayaNarrator(val);
+    else setSrtNarrator(val);
+  };
+
+  const currentAiCast = studioTab === 'naya' ? nayaAiCast : srtAiCast;
+  const setCurrentAiCast = (val: AiCastSnapshot | null) => {
+    if (studioTab === 'naya') setNayaAiCast(val);
+    else setSrtAiCast(val);
+  };
+
   const selectedProfile = useMemo(
     () =>
       VOICE_PROFILES.find((v) => v.id === selectedVoiceKey) ?? VOICE_PROFILES[0],
@@ -159,14 +220,18 @@ export default function App() {
     [takes, activeTakeId]
   );
 
-  const isLabeled = useMemo(() => hasExplicitSpeakerLabels(rawScript), [rawScript]);
+  const isLabeled = useMemo(
+    () => hasExplicitSpeakerLabels(currentScript),
+    [currentScript]
+  );
 
   const liveParsed = useMemo(() => {
-    if (!rawScript.trim() || !isLabeled) return null;
-    return parseScreenplayText(rawScript, narratorVoice);
-  }, [rawScript, isLabeled, narratorVoice]);
+    if (isSingle || !currentScript.trim() || !isLabeled) return null;
+    return parseScreenplayText(currentScript, currentNarrator, activeProject);
+  }, [isSingle, currentScript, isLabeled, currentNarrator, activeProject]);
 
   const activeCastPreview = useMemo(() => {
+    if (isSingle) return null;
     if (liveParsed && liveParsed.speakers.length > 0) {
       return {
         source: 'instant' as const,
@@ -175,21 +240,21 @@ export default function App() {
       };
     }
     if (
-      lastAiCast &&
-      lastAiCast.scriptSnapshot === rawScript.trim() &&
-      lastAiCast.narratorSnapshot === narratorVoice
+      currentAiCast &&
+      currentAiCast.scriptSnapshot === currentScript.trim() &&
+      currentAiCast.narratorSnapshot === currentNarrator
     ) {
       return {
         source: 'ai' as const,
-        speakers: lastAiCast.speakers,
-        lines: lastAiCast.lines,
+        speakers: currentAiCast.speakers,
+        lines: currentAiCast.lines,
       };
     }
     return null;
-  }, [liveParsed, lastAiCast, rawScript, narratorVoice]);
+  }, [isSingle, liveParsed, currentAiCast, currentScript, currentNarrator]);
 
   const estimatedSegments = useMemo(() => {
-    if (mode !== 'dialogue' || !activeCastPreview || activeCastPreview.lines.length === 0) {
+    if (isSingle || !activeCastPreview || activeCastPreview.lines.length === 0) {
       return 0;
     }
     const speakerVoiceMap = new Map<string, string>();
@@ -224,10 +289,10 @@ export default function App() {
 
     if (hasLines) chunks += 1;
     return chunks;
-  }, [mode, activeCastPreview]);
+  }, [isSingle, activeCastPreview]);
 
   const scriptMetrics = useMemo(() => {
-    const trimmed = (mode === 'single' ? singleText : rawScript).trim();
+    const trimmed = (isSingle ? singleText : currentScript).trim();
     const chars = trimmed.length;
     const words = trimmed
       .replace(/<[^>]+>|\|[^|]+\|/g, ' ')
@@ -235,9 +300,14 @@ export default function App() {
       .filter(Boolean).length;
     const estSeconds = estimateReadingSeconds(trimmed);
     return { chars, words, estSeconds };
-  }, [mode, singleText, rawScript]);
+  }, [isSingle, singleText, currentScript]);
 
-  const visibleTemplates = mode === 'single' ? SINGLE_TEMPLATES : MULTI_TEMPLATES;
+  const visibleTemplates =
+    studioTab === 'single'
+      ? SINGLE_TEMPLATES
+      : studioTab === 'naya'
+        ? NAYA_TEMPLATES
+        : SRT_TEMPLATES;
 
   const handleInsertSingleCue = (token: string) => {
     const el = singleTextareaRef.current;
@@ -263,31 +333,45 @@ export default function App() {
 
   const handleApplyTemplate = (tpl: ScriptTemplate) => {
     setErrorMsg(null);
-    setScriptTitle(tpl.title);
     if (tpl.mode === 'single' && tpl.singleConfig) {
-      setMode('single');
+      setStudioTab('single');
+      setSingleTitle(tpl.title);
       setSingleText(tpl.singleConfig.text);
       setSelectedVoiceKey(tpl.singleConfig.voiceProfileId);
       setStyleDirection(tpl.singleConfig.style);
     } else if (tpl.dialogueConfig) {
-      setMode('dialogue');
-      const narrator = tpl.dialogueConfig.speakers.find((s) => s.role === 'narrator');
-      setNarratorVoice(
+      const targetProject: MultiProjectId =
+        tpl.category === 'Dunia Naya' ? 'naya' : 'srt';
+      setStudioTab(targetProject);
+      const narrator = tpl.dialogueConfig.speakers.find(
+        (s) => s.role === 'narrator'
+      );
+      const narratorVal: MultiNarratorKey =
         narrator?.voiceProfileId === 'zephyr_ringan'
           ? 'zephyr_ringan'
           : narrator?.baseVoiceOverride === 'Charon'
             ? 'hangat_rendah'
-            : 'sedang_tenang'
-      );
+            : 'sedang_tenang';
       const formattedLines = tpl.dialogueConfig.lines.map((l, idx) => ({
         id: `tpl_${idx}`,
         speakerId: l.speakerId,
         text: l.text,
       }));
-      setRawScript(
-        formatDialogueToScript(tpl.dialogueConfig.speakers, formattedLines)
+      const formatted = formatDialogueToScript(
+        tpl.dialogueConfig.speakers,
+        formattedLines
       );
-      setLastAiCast(null);
+      if (targetProject === 'naya') {
+        setNayaTitle(tpl.title);
+        setNayaNarrator(narratorVal);
+        setNayaScript(formatted);
+        setNayaAiCast(null);
+      } else {
+        setSrtTitle(tpl.title);
+        setSrtNarrator(narratorVal);
+        setSrtScript(formatted);
+        setSrtAiCast(null);
+      }
       setShowParsedLines(false);
     }
     setActiveView('studio');
@@ -295,14 +379,19 @@ export default function App() {
 
   const handleResetScript = () => {
     setErrorMsg(null);
-    if (mode === 'single') {
-      setScriptTitle('Cerita Baru');
+    if (studioTab === 'single') {
+      setSingleTitle('Cerita Baru');
       setSingleText('');
       setStyleDirection(selectedProfile.defaultStyle);
+    } else if (studioTab === 'naya') {
+      setNayaTitle('Episode Dunia Naya Baru');
+      setNayaScript('');
+      setNayaAiCast(null);
+      setShowParsedLines(false);
     } else {
-      setScriptTitle('Episode Misteri Baru');
-      setRawScript('');
-      setLastAiCast(null);
+      setSrtTitle('Episode SRT Kacaurus Baru');
+      setSrtScript('');
+      setSrtAiCast(null);
       setShowParsedLines(false);
     }
     setActiveView('studio');
@@ -373,7 +462,7 @@ export default function App() {
   const handleGenerateSpeech = async () => {
     setErrorMsg(null);
 
-    if (mode === 'single') {
+    if (isSingle) {
       if (!singleText.trim()) {
         setErrorMsg('Tuliskan naskah cerita terlebih dahulu.');
         return;
@@ -410,7 +499,7 @@ export default function App() {
 
         const newTake: AudioTake = {
           id: `take_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          title: scriptTitle.trim() || fallbackTitle,
+          title: singleTitle.trim() || fallbackTitle,
           mode: 'single',
           textPreview,
           voiceSummary: selectedProfile.name,
@@ -439,16 +528,23 @@ export default function App() {
       return;
     }
 
-    // Multi-Karakter (Bimo, Lani & Dito — 30 Karakter)
-    const trimmedScript = rawScript.trim();
+    // Multi-Karakter (isolated Studio 1: Dunia Naya | Studio 2: SRT Kacaurus 130)
+    const trimmedScript = currentScript.trim();
     if (!trimmedScript) {
       setErrorMsg('Tempelkan naskah cerita terlebih dahulu.');
       return;
     }
 
+    const projectLabel =
+      activeProject === 'srt' ? 'SRT Kacaurus' : 'Dunia Naya';
+
     setIsGenerating(true);
     setGenerationLabel(
-      isLabeled ? 'Membuat suara...' : 'Mengenali 30 karakter...'
+      isLabeled
+        ? 'Membuat suara...'
+        : activeProject === 'srt'
+          ? 'Mengenali 130 karakter SRT...'
+          : 'Mengenali 47 karakter...'
     );
 
     try {
@@ -460,10 +556,14 @@ export default function App() {
         style: string;
       }>;
       let linePayloads: Array<{ speaker: string; text: string }>;
-      let resolvedTitle = scriptTitle.trim();
+      let resolvedTitle = currentTitle.trim();
 
       if (isLabeled) {
-        const parsed = parseScreenplayText(trimmedScript, narratorVoice);
+        const parsed = parseScreenplayText(
+          trimmedScript,
+          currentNarrator,
+          activeProject
+        );
         if (parsed.lines.length === 0) {
           throw new Error('Tidak ada kalimat dialog yang bisa dibaca.');
         }
@@ -492,7 +592,8 @@ export default function App() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             text: trimmedScript,
-            narratorVoice,
+            narratorVoice: currentNarrator,
+            project: activeProject,
           }),
         });
         const autoData = await autoRes.json();
@@ -512,7 +613,7 @@ export default function App() {
         mappedSpeakers = detectedSpeakers.map((sp, idx) => {
           const isNarrator = sp.role === 'narrator';
           const mappedProfile: StorytellerVoiceKey = isNarrator
-            ? narratorVoice === 'zephyr_ringan'
+            ? currentNarrator === 'zephyr_ringan'
               ? 'zephyr_ringan'
               : 'puck_tenang'
             : sp.voiceName === 'Zephyr'
@@ -552,16 +653,16 @@ export default function App() {
           style: sp.style,
         }));
 
-        setLastAiCast({
+        setCurrentAiCast({
           scriptSnapshot: trimmedScript,
-          narratorSnapshot: narratorVoice,
+          narratorSnapshot: currentNarrator,
           speakers: mappedSpeakers,
           lines: mappedLines,
         });
 
         if (autoData.title) {
           resolvedTitle = autoData.title;
-          setScriptTitle(autoData.title);
+          setCurrentTitle(autoData.title);
         }
       }
 
@@ -604,11 +705,11 @@ export default function App() {
 
       const newTake: AudioTake = {
         id: `take_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        title: resolvedTitle || `Misteri ${voiceSummary}`,
+        title: resolvedTitle || `${projectLabel} ${voiceSummary}`,
         mode: speakerPayloads.length === 1 ? 'single' : 'dialogue',
         textPreview,
         voiceSummary,
-        styleSummary: `${mappedSpeakers.length} suara · Misteri Sekolah`,
+        styleSummary: `${mappedSpeakers.length} suara · ${projectLabel}`,
         model: data.model || 'gemini-3.8-flash-tts',
         audioBase64: data.audioBase64,
         mimeType: data.mimeType || 'audio/wav',
@@ -656,6 +757,13 @@ export default function App() {
     );
   };
 
+  const openCastDirectory = (proj?: MultiProjectId) => {
+    if (proj) setCastInitialProject(proj);
+    else if (studioTab === 'naya') setCastInitialProject('naya');
+    else setCastInitialProject('srt');
+    setActiveView('cast');
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
       <header className="bg-white border-b border-slate-200">
@@ -675,7 +783,7 @@ export default function App() {
             {(
               [
                 { id: 'studio', label: 'Studio' },
-                { id: 'cast', label: 'Karakter (30)' },
+                { id: 'cast', label: 'Karakter' },
                 { id: 'history', label: 'Riwayat' },
                 { id: 'guide', label: 'Panduan' },
               ] as const
@@ -685,7 +793,13 @@ export default function App() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveView(item.id)}
+                  onClick={() => {
+                    if (item.id === 'cast') {
+                      openCastDirectory();
+                      return;
+                    }
+                    setActiveView(item.id);
+                  }}
                   className={`py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 border-b-2 focus-visible:outline-2 focus-visible:outline-[#2563EB] ${
                     active
                       ? 'border-[#2563EB] text-slate-900'
@@ -743,14 +857,21 @@ export default function App() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
               <div>
                 <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-slate-900">
-                  {mode === 'dialogue'
-                    ? 'Studio Misteri Sekolah'
-                    : 'Pencerita Tunggal'}
+                  {studioTab === 'srt'
+                    ? 'Studio 2: SRT Kacaurus (130 Karakter)'
+                    : studioTab === 'naya'
+                      ? 'Studio 1: Cerita Dunia Naya'
+                      : 'Pencerita Tunggal'}
                 </h1>
                 <p className="text-sm text-slate-600 mt-1">
-                  {mode === 'dialogue' ? (
+                  {studioTab === 'srt' ? (
                     <>
-                      Khusus 30 karakter Bimo, Lani & Dito — sekali tempel naskah langsung dikenali, tanda{' '}
+                      Checkpoint 7.3 Kacaurus V8.0 (30 inti + 100 NPC + 1 Narator) — terpisah dari Dunia Naya, tanda{' '}
+                      <code className="font-mono text-[#2563EB]">nama / ID :</code> tidak ikut dibaca.
+                    </>
+                  ) : studioTab === 'naya' ? (
+                    <>
+                      Khusus 47 karakter 3D Dunia Naya + 1 Narator (48 suara) — terpisah dari Studio 2 SRT, tanda{' '}
                       <code className="font-mono text-[#2563EB]">nama :</code> tidak ikut dibaca.
                     </>
                   ) : (
@@ -761,29 +882,53 @@ export default function App() {
 
               <div
                 role="tablist"
-                aria-label="Mode studio"
-                className="inline-flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg self-start shrink-0"
+                aria-label="Pilih studio"
+                className="inline-flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg self-start shrink-0 overflow-x-auto max-w-full"
               >
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={mode === 'dialogue'}
-                  onClick={() => setMode('dialogue')}
-                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                    mode === 'dialogue'
+                  aria-selected={studioTab === 'srt'}
+                  onClick={() => {
+                    setStudioTab('srt');
+                    setShowParsedLines(false);
+                    setErrorMsg(null);
+                  }}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    studioTab === 'srt'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  Multi-Karakter
+                  Studio 2: SRT 130
                 </button>
                 <button
                   type="button"
                   role="tab"
-                  aria-selected={mode === 'single'}
-                  onClick={() => setMode('single')}
-                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                    mode === 'single'
+                  aria-selected={studioTab === 'naya'}
+                  onClick={() => {
+                    setStudioTab('naya');
+                    setShowParsedLines(false);
+                    setErrorMsg(null);
+                  }}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    studioTab === 'naya'
+                      ? 'bg-white text-slate-900 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Studio 1: Dunia Naya
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={studioTab === 'single'}
+                  onClick={() => {
+                    setStudioTab('single');
+                    setErrorMsg(null);
+                  }}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    studioTab === 'single'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
@@ -802,13 +947,17 @@ export default function App() {
                       htmlFor="script-title"
                       className="block text-xs font-medium text-slate-500 mb-1"
                     >
-                      {mode === 'dialogue' ? 'Judul Episode / Misteri' : 'Judul Cerita'}
+                      {studioTab === 'srt'
+                        ? 'Judul Episode SRT Kacaurus'
+                        : studioTab === 'naya'
+                          ? 'Judul Episode Dunia Naya'
+                          : 'Judul Cerita'}
                     </label>
                     <input
                       id="script-title"
                       type="text"
-                      value={scriptTitle}
-                      onChange={(e) => setScriptTitle(e.target.value)}
+                      value={currentTitle}
+                      onChange={(e) => setCurrentTitle(e.target.value)}
                       placeholder="Beri judul rekaman ini..."
                       className="w-full text-base font-semibold text-slate-900 bg-transparent border-0 p-0 focus:outline-none focus:ring-0 placeholder:text-slate-400"
                     />
@@ -822,12 +971,21 @@ export default function App() {
                       id="quick-example"
                       value=""
                       onChange={(e) => {
-                        if (e.target.value === '__all_30__') {
+                        if (e.target.value === '__srt_core_30__') {
                           setErrorMsg(null);
-                          setMode('dialogue');
-                          setScriptTitle('Uji Lengkap 30 Karakter + Narator');
-                          setRawScript(buildFull30CastScript());
-                          setLastAiCast(null);
+                          setStudioTab('srt');
+                          setSrtTitle('Uji 30 Karakter Inti SRT + Narator');
+                          setSrtScript(buildSrtCore30Script());
+                          setSrtAiCast(null);
+                          setShowParsedLines(false);
+                          return;
+                        }
+                        if (e.target.value === '__all_48__') {
+                          setErrorMsg(null);
+                          setStudioTab('naya');
+                          setNayaTitle('Uji Lengkap 47 Karakter + Narator (Dunia Naya)');
+                          setNayaScript(buildFull48CastScript());
+                          setNayaAiCast(null);
                           setShowParsedLines(false);
                           return;
                         }
@@ -841,9 +999,14 @@ export default function App() {
                       <option value="" disabled>
                         Muat Contoh Naskah...
                       </option>
-                      {mode === 'dialogue' && (
-                        <option value="__all_30__">
-                          Semua 30 Karakter + Narator (Lengkap)
+                      {studioTab === 'srt' && (
+                        <option value="__srt_core_30__">
+                          Semua 30 Karakter Inti SRT + Narator
+                        </option>
+                      )}
+                      {studioTab === 'naya' && (
+                        <option value="__all_48__">
+                          Semua 47 Karakter + Narator (48 Suara)
                         </option>
                       )}
                       {visibleTemplates.map((tpl) => (
@@ -855,7 +1018,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {mode === 'dialogue' ? (
+                {!isSingle ? (
                   <>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
@@ -867,9 +1030,9 @@ export default function App() {
                         </label>
                         <select
                           id="narrator-voice"
-                          value={narratorVoice}
+                          value={currentNarrator}
                           onChange={(e) =>
-                            setNarratorVoice(e.target.value as MultiNarratorKey)
+                            setCurrentNarrator(e.target.value as MultiNarratorKey)
                           }
                           className="text-xs font-semibold text-slate-900 bg-white border border-slate-200 rounded-md px-2.5 py-1.5 focus-visible:outline-2 focus-visible:outline-[#2563EB]"
                         >
@@ -897,16 +1060,20 @@ export default function App() {
                     </div>
 
                     <div>
-                      <label htmlFor="mystery-script-input" className="sr-only">
+                      <label htmlFor="multi-script-input" className="sr-only">
                         Tempel naskah cerita
                       </label>
                       <textarea
-                        id="mystery-script-input"
+                        id="multi-script-input"
                         rows={13}
                         maxLength={8000}
-                        value={rawScript}
-                        onChange={(e) => setRawScript(e.target.value)}
-                        placeholder={`Tempel naskah di sini, contoh:\n\nnarator : Sore itu lampu ruang arsip kembali menyala.\nbimo : Tunggu. Ada satu hal yang belum kita periksa.\nlani : Mo, coba lihat dari sisi yang lain.\ndito : Kalau ini misteri, kenapa aku yang lapar?`}
+                        value={currentScript}
+                        onChange={(e) => setCurrentScript(e.target.value)}
+                        placeholder={
+                          studioTab === 'srt'
+                            ? `Tempel naskah SRT Kacaurus di sini, contoh:\n\nnarator : Pagi itu di panggung utama, tim inti SRT bersiap.\nhoodie-merah : Tenang, kita cek satu per satu!\npak-arman : Rangka tenda sudah aman.\nnpc-01 : Permisi, meja registrasi di sebelah mana ya?`
+                            : `Tempel naskah Dunia Naya di sini, contoh:\n\nnarator : Pagi itu di halaman sekolah, Naya berlari menghampiri Aurel.\nnaya : Aurel! Tunggu dulu, kok penghapusku ada dua di tas?\naurel : Coba kita urutkan pelan-pelan ya, Nay.\nraka : Santai aja, aku bantu cari!`
+                        }
                         className="w-full px-3.5 py-3 text-[15px] leading-relaxed text-slate-900 bg-slate-50/70 border border-slate-200 rounded-lg resize-y focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB]"
                       />
                     </div>
@@ -1018,9 +1185,13 @@ export default function App() {
 
                 <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <p className="text-xs text-slate-500">
-                    {mode === 'dialogue' ? (
+                    {studioTab === 'srt' ? (
                       <>
-                        Mendukung <strong>nama :</strong> maupun ID aset (<code>pak_guru :</code>, <code>bu_dokter :</code>) dan cerita polos.
+                        Mendukung nama &amp; ID (<code>hoodie-merah :</code>, <code>npc-01 :</code>, <code>srt-wedding-049 :</code>) dan cerita polos.
+                      </>
+                    ) : studioTab === 'naya' ? (
+                      <>
+                        Mendukung format <strong>nama :</strong> (47 karakter + Narator, termasuk Season 2) maupun cerita polos.
                       </>
                     ) : (
                       `Output: WAV 24kHz Mono · ${selectedProfile.name}`
@@ -1052,7 +1223,7 @@ export default function App() {
               <div className="lg:col-span-5 space-y-5">
                 <WaveformPlayer take={activeTake} isGenerating={isGenerating} />
 
-                {mode === 'dialogue' ? (
+                {!isSingle ? (
                   <section
                     aria-label="Karakter terdeteksi"
                     className="bg-white border border-slate-200 rounded-xl p-5 space-y-3.5"
@@ -1065,30 +1236,38 @@ export default function App() {
                         <p className="text-xs text-slate-500 mt-0.5">
                           {activeCastPreview
                             ? `${activeCastPreview.speakers.length} suara siap dipakai dari ${activeCastPreview.lines.length} baris dialog`
-                            : rawScript.trim()
-                              ? 'Akan dikenali otomatis dari 30 karakter saat klik Buat Suara'
+                            : currentScript.trim()
+                              ? activeProject === 'srt'
+                                ? 'Akan dikenali otomatis dari 130 karakter SRT saat klik Buat Suara'
+                                : 'Akan dikenali otomatis dari 47 karakter Dunia Naya saat klik Buat Suara'
                               : 'Tempel naskah untuk langsung melihat siapa saja yang berbicara'}
                         </p>
                       </div>
 
                       <button
                         type="button"
-                        onClick={() => setActiveView('cast')}
+                        onClick={() => openCastDirectory(activeProject)}
                         className="inline-flex items-center gap-1 text-xs font-medium text-[#2563EB] hover:text-[#1D4ED8] whitespace-nowrap shrink-0"
                       >
-                        <span>30 Karakter</span>
+                        <span>
+                          {activeProject === 'srt' ? '130 SRT' : '47 Dunia Naya'}
+                        </span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     </div>
 
                     {activeCastPreview ? (
                       <>
-                        <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
+                        <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden max-h-[380px] overflow-y-auto">
                           {activeCastPreview.speakers.map((sp) => {
-                            const profile =
-                              sp.role === 'narrator'
+                            const srtProfile =
+                              sp.role === 'narrator' || activeProject !== 'srt'
                                 ? null
-                                : findMysteryCharacter(sp.name);
+                                : findSrtCharacter(sp.name);
+                            const nayaProfile =
+                              sp.role === 'narrator' || activeProject !== 'naya'
+                                ? null
+                                : findDuniaNayaCharacter(sp.name);
                             const count = activeCastPreview.lines.filter(
                               (l) => l.speakerId === sp.id
                             ).length;
@@ -1101,30 +1280,40 @@ export default function App() {
                                 <div className="min-w-0">
                                   <div className="font-semibold text-slate-900 truncate">
                                     {sp.name}
-                                    {profile?.assetId && (
+                                    {srtProfile && (
                                       <code className="ml-1.5 text-[10px] font-mono font-semibold text-[#1D4ED8] bg-[#2563EB]/10 px-1 py-0.5 rounded">
-                                        {profile.assetId}
+                                        {srtProfile.assetId}
                                       </code>
                                     )}
-                                    {profile && !profile.assetId && (
+                                    {nayaProfile?.season === 2 && (
+                                      <span className="ml-1.5 text-[10px] font-semibold text-amber-800 bg-amber-100 px-1 py-0.5 rounded">
+                                        S2
+                                      </span>
+                                    )}
+                                    {nayaProfile && (
                                       <span className="ml-1.5 font-normal text-[#2563EB]">
-                                        · #{profile.no}
+                                        · #{nayaProfile.no}
                                       </span>
                                     )}
                                     {sp.role === 'narrator' && (
                                       <span className="ml-1.5 font-normal text-slate-500">
                                         ·{' '}
-                                        {narratorVoice === 'zephyr_ringan'
+                                        {currentNarrator === 'zephyr_ringan'
                                           ? 'Nadia 5 SD'
-                                          : narratorVoice === 'hangat_rendah'
+                                          : currentNarrator === 'hangat_rendah'
                                             ? 'Hangat · Rendah'
                                             : 'Tenang · Sedang'}
                                       </span>
                                     )}
                                   </div>
-                                  {profile && (
+                                  {srtProfile && (
                                     <div className="text-[11px] text-slate-500 truncate mt-0.5">
-                                      {profile.voiceCharacteristics}
+                                      {srtProfile.role} · {srtProfile.age} · {srtProfile.traits}
+                                    </div>
+                                  )}
+                                  {nayaProfile && (
+                                    <div className="text-[11px] text-slate-500 truncate mt-0.5">
+                                      {nayaProfile.voiceCharacteristics}
                                     </div>
                                   )}
                                 </div>
@@ -1187,9 +1376,22 @@ export default function App() {
                       </>
                     ) : (
                       <div className="p-4 bg-slate-50 border border-dashed border-slate-200 rounded-lg text-xs text-slate-500 leading-relaxed">
-                        Tip: gunakan format <code className="font-mono text-slate-700">bimo :</code>,{' '}
-                        <code className="font-mono text-slate-700">lani :</code>, atau{' '}
-                        <code className="font-mono text-slate-700">pak_guru :</code> agar daftar tokoh langsung tampil seketika sebelum menekan tombol Buat Suara.
+                        {activeProject === 'srt' ? (
+                          <>
+                            Tip: gunakan ID aset seperti{' '}
+                            <code className="font-mono text-slate-700">hoodie-merah :</code>,{' '}
+                            <code className="font-mono text-slate-700">pak-arman :</code>, atau{' '}
+                            <code className="font-mono text-slate-700">npc-01 :</code> agar profil SRT langsung terdeteksi.
+                          </>
+                        ) : (
+                          <>
+                            Tip: gunakan format{' '}
+                            <code className="font-mono text-slate-700">naya :</code>,{' '}
+                            <code className="font-mono text-slate-700">aurel :</code>,{' '}
+                            <code className="font-mono text-slate-700">raka :</code>, atau{' '}
+                            <code className="font-mono text-slate-700">bu ratih :</code> agar profil Dunia Naya langsung tampil.
+                          </>
+                        )}
                       </div>
                     )}
                   </section>
@@ -1228,12 +1430,19 @@ export default function App() {
 
         {activeView === 'cast' && (
           <CastDirectoryView
-            onLoadFullCast={(scriptText, title) => {
+            initialProject={castInitialProject}
+            onLoadFullCast={(scriptText, title, proj) => {
               setErrorMsg(null);
-              setMode('dialogue');
-              setScriptTitle(title);
-              setRawScript(scriptText);
-              setLastAiCast(null);
+              setStudioTab(proj);
+              if (proj === 'srt') {
+                setSrtTitle(title);
+                setSrtScript(scriptText);
+                setSrtAiCast(null);
+              } else {
+                setNayaTitle(title);
+                setNayaScript(scriptText);
+                setNayaAiCast(null);
+              }
               setShowParsedLines(false);
               setActiveView('studio');
             }}
@@ -1260,7 +1469,7 @@ export default function App() {
               const found = SCRIPT_TEMPLATES.find((t) => t.id === templateId);
               if (found) handleApplyTemplate(found);
             }}
-            onOpenCastDirectory={() => setActiveView('cast')}
+            onOpenCastDirectory={(proj) => openCastDirectory(proj)}
           />
         )}
       </main>

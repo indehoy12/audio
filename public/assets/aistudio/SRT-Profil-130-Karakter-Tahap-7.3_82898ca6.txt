@@ -1,0 +1,444 @@
+SRT ANIMATION STUDIO — MASTER PROFIL 130 KARAKTER
+Checkpoint Tahap 7.3 | Kacaurus V8.0
+Sumber: rev71/assets/cast-30.json dan rev71/assets/npc-100.json dalam checkpoint 7.3.
+Nama, peran, usia, sifat, dan gerakan mengikuti data asli. Tidak ada perubahan aset.
+Komposisi: 30 karakter inti + 100 karakter pendukung. Usia yang diketahui: 7–77 tahun.
+
+30 KARAKTER INTI (30 karakter)
+-----------------------------------------------------------------
+001. Si Hoodie Merah | belum ditetapkan | Pencari solusi
+     Sifat: ramah, solutif; gerakan: sigap.
+     ID: hoodie-merah
+002. Pak Arman | 43 tahun | Kontraktor
+     Sifat: tegas, teliti; gerakan: mantap.
+     ID: pak-arman
+003. Sari | 27 tahun | Fotografer
+     Sifat: peka, kreatif; gerakan: lincah.
+     ID: sari
+004. Bu Ratih | 42 tahun | Guru
+     Sifat: sabar, disiplin; gerakan: tenang.
+     ID: bu-ratih
+005. Joko | 29 tahun | Teknisi IT
+     Sifat: analitis, fokus; gerakan: terukur.
+     ID: joko
+006. Naya | 26 tahun | Perencana pernikahan
+     Sifat: organisatoris, hangat; gerakan: sigap.
+     ID: naya
+007. Bima | 28 tahun | Koordinator undangan
+     Sifat: rapi, komunikatif; gerakan: terukur.
+     ID: bima
+008. Lala | 25 tahun | Event host
+     Sifat: ceria, ekspresif; gerakan: lincah.
+     ID: lala
+009. Pak Darto | 47 tahun | Teknisi lapangan
+     Sifat: praktis, berpengalaman; gerakan: mantap.
+     ID: pak-darto
+010. Citra | 31 tahun | Pemilik toko hadiah
+     Sifat: ramah, kreatif; gerakan: tenang.
+     ID: citra
+011. Dito | 29 tahun | MC / entertainer
+     Sifat: jenaka, percaya diri; gerakan: ekspresif.
+     ID: dito
+012. Rio | 26 tahun | Atlet / pengelola olahraga
+     Sifat: aktif, sportif; gerakan: energik.
+     ID: rio
+013. Tika | 25 tahun | Operator acara
+     Sifat: teliti, tanggap; gerakan: terukur.
+     ID: tika
+014. Bayu | 31 tahun | Pemilik usaha kuliner
+     Sifat: ramah, pekerja keras; gerakan: sigap.
+     ID: bayu
+015. Bu Mira | 44 tahun | Pemilik katering
+     Sifat: hangat, cekatan; gerakan: mantap.
+     ID: bu-mira
+016. Pak Agus | 40 tahun | Petugas event
+     Sifat: waspada, sopan; gerakan: mantap.
+     ID: pak-agus
+017. Vina | 22 tahun | Kreator muda
+     Sifat: penasaran, ceria; gerakan: lincah.
+     ID: vina
+018. Farhan | 27 tahun | Pengembang website
+     Sifat: logis, sabar; gerakan: terukur.
+     ID: farhan
+019. Raka | 28 tahun | Koordinator turnamen
+     Sifat: kompetitif, adil; gerakan: energik.
+     ID: raka
+020. Kevin | 30 tahun | Pemilik bisnis ritel
+     Sifat: percaya diri, ramah; gerakan: mantap.
+     ID: kevin
+021. Fikri | 24 tahun | Operator check-in
+     Sifat: cekatan, ramah; gerakan: sigap.
+     ID: fikri
+022. Pak Harun | 54 tahun | Kepala sekolah
+     Sifat: berwibawa, bijaksana; gerakan: tenang.
+     ID: pak-harun
+023. Pak Hendra | 45 tahun | Manajer proyek
+     Sifat: terstruktur, diplomatis; gerakan: mantap.
+     ID: pak-hendra
+024. Pak Wawan | 48 tahun | Pengusaha UMKM
+     Sifat: ulet, humoris; gerakan: tenang.
+     ID: pak-wawan
+025. Bu Rina | 33 tahun | Admin / resepsionis
+     Sifat: rapi, ramah; gerakan: terukur.
+     ID: bu-rina
+026. Bu Maya | 41 tahun | Manajer operasional
+     Sifat: tegas, empati; gerakan: mantap.
+     ID: bu-maya
+027. Alya | 25 tahun | Desainer visual
+     Sifat: imajinatif, detail; gerakan: lincah.
+     ID: alya
+028. Dinda | 29 tahun | Pemilik butik
+     Sifat: modis, ramah; gerakan: tenang.
+     ID: dinda
+029. Keisha | 27 tahun | Penyelenggara komunitas
+     Sifat: supel, aktif; gerakan: energik.
+     ID: keisha
+030. Nino | 24 tahun | Pengembang game
+     Sifat: penasaran, kreatif; gerakan: lincah.
+     ID: nino
+
+TAMU RESEPSI (6 karakter)
+-----------------------------------------------------------------
+031. Aditya | 19 tahun | tamu resepsi
+     Sifat: ramah dan terbuka; gerakan: aktif.
+     ID: npc-01
+032. Amelia | 26 tahun | tamu resepsi
+     Sifat: teliti dan disiplin; gerakan: sigap.
+     ID: npc-02
+033. Bella | 33 tahun | tamu resepsi
+     Sifat: berwibawa dan bijak; gerakan: ekspresif.
+     ID: npc-03
+034. Bagus | 40 tahun | tamu resepsi
+     Sifat: sabar dan hangat; gerakan: tenang.
+     ID: npc-04
+035. Cahyo | 47 tahun | tamu resepsi
+     Sifat: ceria dan ekspresif; gerakan: terukur.
+     ID: npc-05
+036. Cindy | 54 tahun | tamu resepsi
+     Sifat: aktif dan spontan; gerakan: aktif.
+     ID: npc-06
+
+PENGUNJUNG FESTIVAL (6 karakter)
+-----------------------------------------------------------------
+037. Damar | 22 tahun | pengunjung festival
+     Sifat: sigap dan komunikatif; gerakan: sigap.
+     ID: npc-07
+038. Dewi | 29 tahun | pengunjung festival
+     Sifat: tenang dan observatif; gerakan: ekspresif.
+     ID: npc-08
+039. Elsa | 36 tahun | pengunjung festival
+     Sifat: pemalu tetapi peduli; gerakan: tenang.
+     ID: npc-09
+040. Eko | 43 tahun | pengunjung festival
+     Sifat: santai dan humoris; gerakan: terukur.
+     ID: npc-10
+041. Fajar | 50 tahun | pengunjung festival
+     Sifat: ramah dan terbuka; gerakan: aktif.
+     ID: npc-11
+042. Fitri | 57 tahun | pengunjung festival
+     Sifat: teliti dan disiplin; gerakan: sigap.
+     ID: npc-12
+
+PANITIA (6 karakter)
+-----------------------------------------------------------------
+043. Gilang | 25 tahun | panitia
+     Sifat: berwibawa dan bijak; gerakan: ekspresif.
+     ID: npc-13
+044. Gita | 32 tahun | panitia
+     Sifat: sabar dan hangat; gerakan: tenang.
+     ID: npc-14
+045. Hana | 39 tahun | panitia
+     Sifat: ceria dan ekspresif; gerakan: terukur.
+     ID: npc-15
+046. Hadi | 46 tahun | panitia
+     Sifat: aktif dan spontan; gerakan: aktif.
+     ID: npc-16
+047. Ilham | 53 tahun | panitia
+     Sifat: sigap dan komunikatif; gerakan: sigap.
+     ID: npc-17
+048. Indah | 21 tahun | panitia
+     Sifat: tenang dan observatif; gerakan: ekspresif.
+     ID: npc-18
+
+VENDOR UMKM (6 karakter)
+-----------------------------------------------------------------
+049. Jefri | 28 tahun | vendor UMKM
+     Sifat: pemalu tetapi peduli; gerakan: tenang.
+     ID: npc-19
+050. Jihan | 35 tahun | vendor UMKM
+     Sifat: santai dan humoris; gerakan: terukur.
+     ID: npc-20
+051. Kirana | 42 tahun | vendor UMKM
+     Sifat: ramah dan terbuka; gerakan: aktif.
+     ID: npc-21
+052. Kamal | 49 tahun | vendor UMKM
+     Sifat: teliti dan disiplin; gerakan: sigap.
+     ID: npc-22
+053. Lukman | 56 tahun | vendor UMKM
+     Sifat: berwibawa dan bijak; gerakan: ekspresif.
+     ID: npc-23
+054. Lina | 24 tahun | vendor UMKM
+     Sifat: sabar dan hangat; gerakan: tenang.
+     ID: npc-24
+
+SISWA (6 karakter)
+-----------------------------------------------------------------
+055. Miko | 12 tahun | siswa
+     Sifat: ceria dan ekspresif; gerakan: terukur.
+     ID: npc-25
+056. Maya | 13 tahun | siswa
+     Sifat: aktif dan spontan; gerakan: aktif.
+     ID: npc-26
+057. Nisa | 14 tahun | siswa
+     Sifat: sigap dan komunikatif; gerakan: sigap.
+     ID: npc-27
+058. Naufal | 15 tahun | siswa
+     Sifat: tenang dan observatif; gerakan: ekspresif.
+     ID: npc-28
+059. Oki | 16 tahun | siswa
+     Sifat: pemalu tetapi peduli; gerakan: tenang.
+     ID: npc-29
+060. Ocha | 17 tahun | siswa
+     Sifat: santai dan humoris; gerakan: terukur.
+     ID: npc-30
+
+PENONTON OLAHRAGA (6 karakter)
+-----------------------------------------------------------------
+061. Pras | 34 tahun | penonton olahraga
+     Sifat: ramah dan terbuka; gerakan: aktif.
+     ID: npc-31
+062. Putri | 41 tahun | penonton olahraga
+     Sifat: teliti dan disiplin; gerakan: sigap.
+     ID: npc-32
+063. Rani | 48 tahun | penonton olahraga
+     Sifat: berwibawa dan bijak; gerakan: ekspresif.
+     ID: npc-33
+064. Rendi | 55 tahun | penonton olahraga
+     Sifat: sabar dan hangat; gerakan: tenang.
+     ID: npc-34
+065. Satrio | 23 tahun | penonton olahraga
+     Sifat: ceria dan ekspresif; gerakan: terukur.
+     ID: npc-35
+066. Salsa | 30 tahun | penonton olahraga
+     Sifat: aktif dan spontan; gerakan: aktif.
+     ID: npc-36
+
+PESERTA GAME (6 karakter)
+-----------------------------------------------------------------
+067. Teguh | 37 tahun | peserta game
+     Sifat: sigap dan komunikatif; gerakan: sigap.
+     ID: npc-37
+068. Tari | 44 tahun | peserta game
+     Sifat: tenang dan observatif; gerakan: ekspresif.
+     ID: npc-38
+069. Ulya | 51 tahun | peserta game
+     Sifat: pemalu tetapi peduli; gerakan: tenang.
+     ID: npc-39
+070. Umar | 19 tahun | peserta game
+     Sifat: santai dan humoris; gerakan: terukur.
+     ID: npc-40
+071. Vicky | 26 tahun | peserta game
+     Sifat: ramah dan terbuka; gerakan: aktif.
+     ID: npc-41
+072. Vera | 33 tahun | peserta game
+     Sifat: teliti dan disiplin; gerakan: sigap.
+     ID: npc-42
+
+WARGA (6 karakter)
+-----------------------------------------------------------------
+073. Wahyu | 40 tahun | warga
+     Sifat: berwibawa dan bijak; gerakan: ekspresif.
+     ID: npc-43
+074. Wulan | 47 tahun | warga
+     Sifat: sabar dan hangat; gerakan: tenang.
+     ID: npc-44
+075. Yuni | 54 tahun | warga
+     Sifat: ceria dan ekspresif; gerakan: terukur.
+     ID: npc-45
+076. Yusuf | 22 tahun | warga
+     Sifat: aktif dan spontan; gerakan: aktif.
+     ID: npc-46
+077. Zaki | 29 tahun | warga
+     Sifat: sigap dan komunikatif; gerakan: sigap.
+     ID: npc-47
+078. Zahra | 36 tahun | warga
+     Sifat: tenang dan observatif; gerakan: ekspresif.
+     ID: npc-48
+
+PERNIKAHAN (12 karakter)
+-----------------------------------------------------------------
+079. Aisyah | 26 tahun | Pengantin wanita
+     Sifat: pemalu tetapi peduli; gerakan: tenang.
+     ID: srt-wedding-049
+080. Arif | 29 tahun | Pengantin pria
+     Sifat: santai dan humoris; gerakan: terukur.
+     ID: srt-wedding-050
+081. Bunga | 57 tahun | Ibu pengantin
+     Sifat: ramah dan terbuka; gerakan: aktif.
+     ID: srt-wedding-051
+082. Beny | 25 tahun | Ayah pengantin
+     Sifat: teliti dan disiplin; gerakan: sigap.
+     ID: srt-wedding-052
+083. Dian | 32 tahun | Pendamping wanita
+     Sifat: berwibawa dan bijak; gerakan: ekspresif.
+     ID: srt-wedding-053
+084. Deni | 39 tahun | Pendamping pria
+     Sifat: sabar dan hangat; gerakan: tenang.
+     ID: srt-wedding-054
+085. Farah | 46 tahun | Fotografer resepsi
+     Sifat: ceria dan ekspresif; gerakan: terukur.
+     ID: srt-wedding-055
+086. Fauzan | 53 tahun | Videografer
+     Sifat: aktif dan spontan; gerakan: aktif.
+     ID: srt-wedding-056
+087. Hesti | 21 tahun | MC resepsi
+     Sifat: sigap dan komunikatif; gerakan: sigap.
+     ID: srt-wedding-057
+088. Halim | 28 tahun | Petugas katering
+     Sifat: tenang dan observatif; gerakan: ekspresif.
+     ID: srt-wedding-058
+089. Intan | 35 tahun | Tamu keluarga
+     Sifat: pemalu tetapi peduli; gerakan: tenang.
+     ID: srt-wedding-059
+090. Jaya | 42 tahun | Petugas buku tamu
+     Sifat: santai dan humoris; gerakan: terukur.
+     ID: srt-wedding-060
+
+EVENT DAN SEMINAR (12 karakter)
+-----------------------------------------------------------------
+091. Juwita | 49 tahun | Pembicara
+     Sifat: ramah dan terbuka; gerakan: aktif.
+     ID: srt-event-061
+092. Kris | 56 tahun | MC event
+     Sifat: teliti dan disiplin; gerakan: sigap.
+     ID: srt-event-062
+093. Lestari | 24 tahun | Operator LED
+     Sifat: berwibawa dan bijak; gerakan: ekspresif.
+     ID: srt-event-063
+094. Maman | 31 tahun | Teknisi audio
+     Sifat: sabar dan hangat; gerakan: tenang.
+     ID: srt-event-064
+095. Melati | 38 tahun | Petugas registrasi
+     Sifat: ceria dan ekspresif; gerakan: terukur.
+     ID: srt-event-065
+096. Rizal | 45 tahun | Fotografer event
+     Sifat: aktif dan spontan; gerakan: aktif.
+     ID: srt-event-066
+097. Nadia | 52 tahun | Videografer event
+     Sifat: sigap dan komunikatif; gerakan: sigap.
+     ID: srt-event-067
+098. Surya | 20 tahun | Koordinator panggung
+     Sifat: tenang dan observatif; gerakan: ekspresif.
+     ID: srt-event-068
+099. Ratna | 27 tahun | Pengunjung VIP
+     Sifat: pemalu tetapi peduli; gerakan: tenang.
+     ID: srt-event-069
+100. Taufik | 34 tahun | Peserta seminar
+     Sifat: santai dan humoris; gerakan: terukur.
+     ID: srt-event-070
+101. Sinta | 41 tahun | Petugas keamanan
+     Sifat: ramah dan terbuka; gerakan: aktif.
+     ID: srt-event-071
+102. Udin | 48 tahun | Petugas booth
+     Sifat: teliti dan disiplin; gerakan: sigap.
+     ID: srt-event-072
+
+ANAK DAN REMAJA (12 karakter)
+-----------------------------------------------------------------
+103. Tasya | 13 tahun | Anak tamu
+     Sifat: berwibawa dan bijak; gerakan: ekspresif.
+     ID: srt-youth-073
+104. Wira | 14 tahun | Anak tamu
+     Sifat: sabar dan hangat; gerakan: tenang.
+     ID: srt-youth-074
+105. Utami | 15 tahun | Pelajar
+     Sifat: ceria dan ekspresif; gerakan: terukur.
+     ID: srt-youth-075
+106. Yudi | 16 tahun | Pelajar
+     Sifat: aktif dan spontan; gerakan: aktif.
+     ID: srt-youth-076
+107. Widya | 17 tahun | Remaja
+     Sifat: sigap dan komunikatif; gerakan: sigap.
+     ID: srt-youth-077
+108. Zain | 7 tahun | Remaja
+     Sifat: tenang dan observatif; gerakan: ekspresif.
+     ID: srt-youth-078
+109. Yasmin | 8 tahun | Anak tamu
+     Sifat: pemalu tetapi peduli; gerakan: tenang.
+     ID: srt-youth-079
+110. Agung | 9 tahun | Anak tamu
+     Sifat: santai dan humoris; gerakan: terukur.
+     ID: srt-youth-080
+111. Ziva | 10 tahun | Pelajar
+     Sifat: ramah dan terbuka; gerakan: aktif.
+     ID: srt-youth-081
+112. Rafi | 11 tahun | Pelajar
+     Sifat: teliti dan disiplin; gerakan: sigap.
+     ID: srt-youth-082
+113. Alma | 12 tahun | Remaja
+     Sifat: berwibawa dan bijak; gerakan: ekspresif.
+     ID: srt-youth-083
+114. Dimas | 13 tahun | Remaja
+     Sifat: sabar dan hangat; gerakan: tenang.
+     ID: srt-youth-084
+
+LANSIA (8 karakter)
+-----------------------------------------------------------------
+115. Nabila | 77 tahun | Nenek tamu
+     Sifat: ceria dan ekspresif; gerakan: terukur.
+     ID: srt-senior-085
+116. Andra | 61 tahun | Kakek tamu
+     Sifat: aktif dan spontan; gerakan: aktif.
+     ID: srt-senior-086
+117. Rara | 62 tahun | Tokoh masyarakat
+     Sifat: sigap dan komunikatif; gerakan: sigap.
+     ID: srt-senior-087
+118. Reza | 63 tahun | Ayah keluarga
+     Sifat: tenang dan observatif; gerakan: ekspresif.
+     ID: srt-senior-088
+119. Ningrum | 64 tahun | Nenek pengunjung
+     Sifat: pemalu tetapi peduli; gerakan: tenang.
+     ID: srt-senior-089
+120. Irfan | 65 tahun | Kakek pengunjung
+     Sifat: santai dan humoris; gerakan: terukur.
+     ID: srt-senior-090
+121. Kiki | 66 tahun | Pensiunan
+     Sifat: ramah dan terbuka; gerakan: aktif.
+     ID: srt-senior-091
+122. Rizky | 67 tahun | Sesepuh keluarga
+     Sifat: teliti dan disiplin; gerakan: sigap.
+     ID: srt-senior-092
+
+PROFESI TAMBAHAN (8 karakter)
+-----------------------------------------------------------------
+123. Rina | 39 tahun | Dokter
+     Sifat: berwibawa dan bijak; gerakan: ekspresif.
+     ID: srt-profession-093
+124. Hasan | 46 tahun | Perawat
+     Sifat: sabar dan hangat; gerakan: tenang.
+     ID: srt-profession-094
+125. Ayu | 53 tahun | Guru
+     Sifat: ceria dan ekspresif; gerakan: terukur.
+     ID: srt-profession-095
+126. Firman | 21 tahun | Petugas restoran
+     Sifat: aktif dan spontan; gerakan: aktif.
+     ID: srt-profession-096
+127. Suci | 28 tahun | Kurir
+     Sifat: sigap dan komunikatif; gerakan: sigap.
+     ID: srt-profession-097
+128. Tomi | 35 tahun | Petugas kebersihan
+     Sifat: tenang dan observatif; gerakan: ekspresif.
+     ID: srt-profession-098
+129. Rosa | 42 tahun | Petugas parkir
+     Sifat: pemalu tetapi peduli; gerakan: tenang.
+     ID: srt-profession-099
+130. Dion | 49 tahun | Pedagang
+     Sifat: santai dan humoris; gerakan: terukur.
+     ID: srt-profession-100
+
+CATATAN:
+1. Si Hoodie Merah: usia belum ditetapkan; jika memerlukan profil suara, usulan usia vokal 25 tahun (belum disetujui).
+2. Beny: usia asli 25 tahun, peran Ayah pengantin. Perlu penyesuaian bila berperan sebagai ayah Arif/Aisyah; usulan 55 tahun.
+3. Zain: usia asli 7 tahun, peran Remaja. Usulan peran Anak tamu, tanpa mengubah usia.
+4. Maya dan Bu Maya serta Rina dan Bu Rina merupakan profil terpisah.
+5. Sifat sebagian NPC berulang sesuai katalog; belum merupakan 130 kepribadian unik atau profil suara siap pakai.

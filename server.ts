@@ -25,43 +25,61 @@ interface CastRosterEntry {
   stylePrompt: string;
 }
 
-const CAST_ROSTER: CastRosterEntry[] = (() => {
+function loadRosterJson(filename: string): CastRosterEntry[] {
   try {
-    const rosterPath = path.resolve(__dirname, 'src/data/mysteryCastRoster.json');
+    const rosterPath = path.resolve(__dirname, `src/data/${filename}`);
     const raw = fs.readFileSync(rosterPath, 'utf8');
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? (parsed as CastRosterEntry[]) : [];
   } catch (err) {
-    console.warn('Could not load mysteryCastRoster.json:', err);
+    console.warn(`Could not load ${filename}:`, err);
     return [];
   }
-})();
-
-const CAST_ALIAS_MAP = new Map<string, CastRosterEntry>();
-for (const entry of CAST_ROSTER) {
-  CAST_ALIAS_MAP.set(entry.name.toLowerCase(), entry);
-  if (entry.assetId) {
-    CAST_ALIAS_MAP.set(entry.assetId.toLowerCase(), entry);
-  }
-  for (const alias of entry.aliases ?? []) {
-    CAST_ALIAS_MAP.set(alias.toLowerCase(), entry);
-  }
 }
 
-function findRosterEntry(rawName: string): CastRosterEntry | undefined {
+function buildAliasMap(roster: CastRosterEntry[]): Map<string, CastRosterEntry> {
+  const map = new Map<string, CastRosterEntry>();
+  for (const entry of roster) {
+    map.set(entry.name.toLowerCase(), entry);
+    if (entry.assetId) {
+      map.set(entry.assetId.toLowerCase(), entry);
+    }
+    for (const alias of entry.aliases ?? []) {
+      map.set(alias.toLowerCase(), entry);
+    }
+  }
+  return map;
+}
+
+function buildRosterPrompt(roster: CastRosterEntry[]): string {
+  return roster
+    .filter((e) => e.no > 0)
+    .map(
+      (e) =>
+        `${e.no}. ${e.name}${e.assetId ? ` [ID: ${e.assetId}]` : ''}${e.aliases.length ? ` (alias: ${e.aliases.slice(0, 3).join(', ')})` : ''} | ${e.baseVoice} | ${e.voiceCharacteristics}`
+    )
+    .join('\n');
+}
+
+const NAYA_ROSTER = loadRosterJson('duniaNayaRoster.json');
+const SRT_ROSTER = loadRosterJson('srt130Roster.json');
+
+const NAYA_ALIAS_MAP = buildAliasMap(NAYA_ROSTER);
+const SRT_ALIAS_MAP = buildAliasMap(SRT_ROSTER);
+
+const NAYA_ROSTER_PROMPT = buildRosterPrompt(NAYA_ROSTER);
+const SRT_ROSTER_PROMPT = buildRosterPrompt(SRT_ROSTER);
+
+function findRosterEntry(
+  rawName: string,
+  project: 'naya' | 'srt' = 'naya'
+): CastRosterEntry | undefined {
   const cleaned = rawName.replace(/\s+/g, ' ').trim().toLowerCase();
   if (!cleaned) return undefined;
-  return CAST_ALIAS_MAP.get(cleaned);
+  return (project === 'srt' ? SRT_ALIAS_MAP : NAYA_ALIAS_MAP).get(cleaned);
 }
 
-const CAST_ROSTER_PROMPT = CAST_ROSTER.filter((e) => e.no > 0)
-  .map(
-    (e) =>
-      `${e.no}. ${e.name}${e.assetId ? ` [asset: ${e.assetId}]` : ''}${e.aliases.length ? ` (alias: ${e.aliases.join(', ')})` : ''} | ${e.baseVoice} | ${e.voiceCharacteristics}`
-  )
-  .join('\n');
-
-const MAX_DIALOGUE_SPEAKERS = 35;
+const MAX_DIALOGUE_SPEAKERS = 135;
 
 // Dedicated v1beta clients for Gemini 3.8 TTS (required for speechMetadata and speechConfig)
 const clientPool = new Map<string, GoogleGenAI>();
@@ -376,10 +394,12 @@ async function startServer() {
       return;
     }
 
-    const { text, narratorVoice } = req.body as {
+    const { text, narratorVoice, project } = req.body as {
       text?: unknown;
       narratorVoice?: unknown;
+      project?: unknown;
     };
+    const activeProject: 'naya' | 'srt' = project === 'srt' ? 'srt' : 'naya';
 
     if (typeof text !== 'string' || !text.trim()) {
       res.status(400).json({ error: 'Tempelkan naskah cerita terlebih dahulu.' });
@@ -415,29 +435,50 @@ async function startServer() {
           ? HANGAT_RENDAH_NARRATOR_STYLE
           : SEDANG_NARRATOR_STYLE;
 
-    const cacheKey = `autocast_v5:${narratorKey}:${cleanedText}`;
+    const cacheKey = `autocast_v7_${activeProject}:${narratorKey}:${cleanedText}`;
     const hit = autoCastCache.get(cacheKey);
     if (hit) {
       res.json({ ...hit, cached: true });
       return;
     }
 
-    const systemInstruction = `You are an expert Indonesian audio drama script director dedicated to a school mystery series led by Bimo Pradana, Lani Kirana Putri, and Dito Ramadhan.
-Your job is to take ANY raw Indonesian story (plain prose with quotes, screenplay with or without "nama :" labels) and split it into chronological spoken lines with accurate speaker attribution for TTS voice acting.
+    const systemInstruction =
+      activeProject === 'srt'
+        ? `You are an expert Indonesian audio drama script director dedicated to "SRT Animation Studio — Kacaurus V8.0 (130 Karakter)" featuring 30 core characters + 100 NPCs + 1 Narator.
+Your job is to take ANY raw Indonesian story (plain prose with quotes, screenplay with or without "nama :" or ID labels) and split it into chronological spoken lines with accurate speaker attribution for TTS voice acting.
 
-MASTER 30 CHARACTER ROSTER (ALWAYS match canonical names & voices when mentioned):
-${CAST_ROSTER_PROMPT}
+MASTER 130 CHARACTER ROSTER (ALWAYS match canonical names & voices when mentioned):
+${SRT_ROSTER_PROMPT}
 
 STRICT RULES:
-1. Preserve the Indonesian story's meaning, wording, humor, clues, and exact dialogue faithfully — do NOT summarize, translate, or drop events.
-2. Identify narration as "Narator" (role: "narrator") and every speaking character using their canonical name from the roster above (e.g., "Bimo Pradana", "Lani Kirana Putri", "Dito Ramadhan", "Pak Harun Firmansyah", "Bu Anisa Permatasari", "Rani Melati (Mbak Koki)", "Pak Bayu Prasetyo (Kurir)") — match aliases & asset IDs like "mo"/"bimo" -> "Bimo Pradana", "pak_guru"/"pak guru"/"pak harun" -> "Pak Harun Firmansyah", "bu_dokter"/"bu dokter"/"bu anisa" -> "Bu Anisa Permatasari", "mbak koki" -> "Rani Melati (Mbak Koki)", "kurir" -> "Pak Bayu Prasetyo (Kurir)". If a character is NOT in the roster, keep their clean name.
+1. Preserve the Indonesian story's meaning, wording, humor, warmth, and exact dialogue faithfully — do NOT summarize, translate, or drop events.
+2. Identify narration as "Narator" (role: "narrator") and every speaking character using their canonical name from the roster above (e.g., "Si Hoodie Merah", "Pak Arman", "Sari", "Bu Ratih", "Joko", "Naya", "Bima", "Lala", "Dito", "Pak Harun", "Bu Rina", "Bu Maya", "Maya", "Rina", "Aisyah", "Arif", "Nabila"). Match IDs like "hoodie-merah" -> "Si Hoodie Merah", "npc-01" -> "Aditya", "srt-wedding-049" -> "Aisyah". Keep "Maya" vs "Bu Maya" and "Rina" vs "Bu Rina" strictly separate.
 3. Support up to ${MAX_DIALOGUE_SPEAKERS} unique speakers total including "Narator". Do NOT merge distinct named characters from the roster into Narator.
-4. For quoted character speech like: "Tunggu. Ada satu hal yang belum kita periksa," kata Bimo.
-   - Put ONLY the spoken words ("Tunggu. Ada satu hal yang belum kita periksa.") under speaker "Bimo Pradana".
-   - NEVER include speaker labels like "Narator:" or "Bimo:" or "pak_guru:" inside "text".
-   - Omit redundant attribution verbs ("kata Bimo", "tanya Lani") when the speaker switch already makes it clear; keep meaningful descriptive narration under "Narator".
+4. For quoted character speech like: "Tenang, kita cek satu per satu!" kata Si Hoodie Merah.
+   - Put ONLY the spoken words ("Tenang, kita cek satu per satu!") under speaker "Si Hoodie Merah".
+   - NEVER include speaker labels like "Narator:" or "hoodie-merah:" inside "text".
+   - Omit redundant attribution verbs ("kata Pak Arman", "tanya Sari") when the speaker switch already makes it clear; keep meaningful descriptive narration under "Narator".
 5. Choose voiceName ONLY from: "Puck", "Zephyr", "Kore", "Charon", "Fenrir". Use the roster's exact baseVoice for matched characters.
-6. Write a concise natural English "style" acting direction per speaker matching their age, traits, and intonation in Indonesian.
+6. Write a concise natural English "style" acting direction per speaker matching their age, role, traits, and movement rhythm.
+7. Optionally insert sparse <breath>, <laugh>, or <gasp> ONLY where genuinely expressive (at most 1-2 per script).
+8. Generate a short Indonesian "title" (3-6 words).
+9. Return strictly valid JSON matching the schema.`
+        : `You are an expert Indonesian audio drama script director dedicated to the 3D animated series "Cerita Dunia Naya" featuring 47 characters plus 1 Narator (48 voices total).
+Your job is to take ANY raw Indonesian story (plain prose with quotes, screenplay with or without "nama :" labels) and split it into chronological spoken lines with accurate speaker attribution for TTS voice acting.
+
+MASTER 47 CHARACTER ROSTER (ALWAYS match canonical names & voices when mentioned):
+${NAYA_ROSTER_PROMPT}
+
+STRICT RULES:
+1. Preserve the Indonesian story's meaning, wording, humor, warmth, and exact dialogue faithfully — do NOT summarize, translate, or drop events.
+2. Identify narration as "Narator" (role: "narrator") and every speaking character using their canonical name from the roster above (e.g., "Naya", "Aurel", "Raka", "Nino", "Ibu", "Ayah", "Bu Ratih", "Pak Andi", "Pak Joko", "Bu Siti", "Bu Rina", "Pak Hendra", "Kak Dinda", "Nenek", "Kakek", "Bu Maya"). Carefully distinguish student "Siti" (11yo) from warung seller "Bu Siti" (45yo). Match aliases like "mama"/"bunda" -> "Ibu", "papa" -> "Ayah", "satpam" -> "Pak Joko", "dinda" -> "Kak Dinda", "oma" -> "Nenek", "opa" -> "Kakek". If a character is NOT in the roster, keep their clean name.
+3. Support up to ${MAX_DIALOGUE_SPEAKERS} unique speakers total including "Narator". Do NOT merge distinct named characters from the roster into Narator.
+4. For quoted character speech like: "Tunggu dulu, Aurel!" kata Naya.
+   - Put ONLY the spoken words ("Tunggu dulu, Aurel!") under speaker "Naya".
+   - NEVER include speaker labels like "Narator:" or "Naya:" or "Bu Ratih:" inside "text".
+   - Omit redundant attribution verbs ("kata Naya", "tanya Aurel") when the speaker switch already makes it clear; keep meaningful descriptive narration under "Narator".
+5. Choose voiceName ONLY from: "Puck", "Zephyr", "Kore", "Charon", "Fenrir". Use the roster's exact baseVoice for matched characters.
+6. Write a concise natural English "style" acting direction per speaker matching their age, traits, and vocal characteristics in Indonesian.
 7. Optionally insert sparse <breath>, <laugh>, or <gasp> ONLY where genuinely expressive (at most 1-2 per script).
 8. Generate a short Indonesian "title" (3-6 words).
 9. Return strictly valid JSON matching the schema.`;
@@ -552,7 +593,7 @@ STRICT RULES:
           continue;
         }
 
-        const rosterMatch = findRosterEntry(cleanName);
+        const rosterMatch = findRosterEntry(cleanName, activeProject);
         const canonicalName = rosterMatch?.name ?? cleanName;
         const lower = canonicalName.toLowerCase();
         if (speakerMap.has(lower) || speakerMap.size >= MAX_DIALOGUE_SPEAKERS) continue;
@@ -611,7 +652,7 @@ STRICT RULES:
           const txt = stripSpeakerPrefix(rawTxt, knownSpeakerNames);
           if (!txt) return null;
           const requestedRaw = typeof l?.speaker === 'string' ? l.speaker.trim() : '';
-          const requestedRoster = findRosterEntry(requestedRaw);
+          const requestedRoster = findRosterEntry(requestedRaw, activeProject);
           const lookupKey = (requestedRoster?.name ?? requestedRaw).toLowerCase();
           const matched = speakerMap.get(lookupKey) ?? defaultSpeaker;
           return { speaker: matched.name, text: txt };
@@ -981,7 +1022,7 @@ STRICT RULES:
     clients: GoogleGenAI[],
     chunk: DialogueChunk
   ): Promise<{ buffer: Buffer; model: string; cached: boolean }> {
-    const chunkCacheKey = `chunk_v3:${JSON.stringify({
+    const chunkCacheKey = `chunk_v4:${JSON.stringify({
       speakers: chunk.speakers.map((s) => s.voiceName),
       lines: chunk.lines.map((l) => [l.voiceName, l.style, l.text]),
     })}`;
@@ -1251,7 +1292,7 @@ STRICT RULES:
       return;
     }
 
-    const dialogueCacheKey = `dialogue_v2:${JSON.stringify({
+    const dialogueCacheKey = `dialogue_v3:${JSON.stringify({
       speakers: normalizedSpeakers,
       lines: validLines,
     })}`;

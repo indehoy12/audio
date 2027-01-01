@@ -1,4 +1,5 @@
-import { findMysteryCharacter } from '../data/mysteryCast';
+import { findDuniaNayaCharacter } from '../data/duniaNayaCast';
+import { findSrtCharacter } from '../data/srt130Cast';
 import {
   DialogueLine,
   DialogueSpeaker,
@@ -18,6 +19,7 @@ export interface CharacterActingPreset {
 }
 
 export type MultiNarratorKey = 'sedang_tenang' | 'hangat_rendah' | 'zephyr_ringan';
+export type MultiProjectId = 'naya' | 'srt';
 
 export const CHARACTER_ACTING_PRESETS: CharacterActingPreset[] = [
   {
@@ -27,7 +29,7 @@ export const CHARACTER_ACTING_PRESETS: CharacterActingPreset[] = [
     genderOverride: 'male',
     role: 'narrator',
     style:
-      'Balanced medium-low Indonesian male storyteller with a calm, steady, warm natural voice for school mystery stories. More composed and grounded than a playful comedian, with smooth clear articulation and unhurried pacing. Never overly heavy, deep, booming, or gravelly.',
+      'Balanced medium-low Indonesian male storyteller with a calm, steady, warm natural voice for slice-of-life elementary school and family stories. Composed and engaging with smooth clear articulation and unhurried pacing. Never overly heavy, deep, booming, or goofy.',
   },
   {
     id: 'narrator_hangat_rendah',
@@ -101,14 +103,22 @@ export const CHARACTER_ACTING_PRESETS: CharacterActingPreset[] = [
   },
 ];
 
-export const SCRIPT_FORMAT_TEMPLATE = `narator : Sore itu bel pulang sekolah baru saja berbunyi, tapi lampu ruang arsip masih menyala redup.
-bimo : Tunggu. Ada satu hal yang belum kita periksa di balik loker nomor tujuh.
-lani : Mo, coba lihat dari sisi yang lain. Ada sobekan kertas warna biru di lantai!
-dito : Kalau ini misteri, kenapa aku yang lapar?`;
+export const SCRIPT_FORMAT_TEMPLATE = `narator : Pagi itu di halaman sekolah, Naya berlari menghampiri Aurel dan Raka sambil membawa kotak bekal baru.
+naya : Aurel! Tunggu dulu, kok pensil penghapusku malah jadi ada dua di tas?
+aurel : Coba kita urutkan pelan-pelan ya, Nay. Tadi terakhir kamu buka tas di mana?
+raka : Santai aja, Nay. Soal cari alasan masuk akal atau trik rapi, aku ahlinya!
+nino : Kak Naya, kalau aku ikut beresin mainan, boleh minta susu cokelat nggak?`;
+
+export const SRT_SCRIPT_FORMAT_TEMPLATE = `narator : Pagi itu di panggung utama, seluruh tim inti SRT Studio bersiap menyambut tamu undangan.
+hoodie-merah : Tenang, setiap kendala teknis pasti ada jalan keluarnya. Mari kita cek satu per satu!
+pak-arman : Rangka tenda dan jalur listrik utama sudah beres, tinggal uji lampu panggung.
+sari : Siap, saya sudah ambil posisi kamera di sisi kiri agar momen pembukaan dapat semua.
+naya : Urutan tamu VIP sudah rapi, tinggal tunggu aba-aba dari Dito di belakang panggung.
+dito : Selamat datang semuanya! Hari ini acaranya bakal seru dan penuh kejutan!`;
 
 const FEMALE_HINT =
-  /^(bu|ibu|mba|mbak|tante|nenek|kakak perempuan|sari|nadia|nadya|dinda|lina|rina|rini|ayu|putri|siti|dewi|maya|ani|lani|nisa|mira|tari|salsa|wati|anisa|ina|sri|rani)/i;
-const ELDER_HINT = /^(mang|pakde|bude|kakek|abah|aki|om|paman|bapak)/i;
+  /^(bu|ibu|mba|mbak|kak|tante|nenek|oma|sari|nadia|nadya|dinda|lina|rina|rini|ayu|putri|siti|dewi|maya|ani|lani|nisa|mira|tari|salsa|wati|anisa|ina|sri|rani|naya|aurel|zahra|intan|laras|hana|mila|kirana|fani|amira|citra)/i;
+const ELDER_HINT = /^(mang|pakde|bude|kakek|opa|abah|aki|om|paman|bapak)/i;
 const LEADER_HINT =
   /^(pak\s*rt|pak\s*rw|pak\s*lurah|pak\s*guru|pak_guru|ketua|hakim|komandan|bos|kepala)/i;
 const NARRATOR_HINT = /^(narator|narrator|pencerita|pengisi suara|vo|voice\s*over)$/i;
@@ -166,7 +176,8 @@ export interface ParseScriptResult {
 
 export function parseScreenplayText(
   rawText: string,
-  narratorVoiceKey: MultiNarratorKey = 'sedang_tenang'
+  narratorVoiceKey: MultiNarratorKey = 'sedang_tenang',
+  project: MultiProjectId = 'naya'
 ): ParseScriptResult {
   const rawLines = rawText.split(/\r?\n/);
   const parsedEntries: Array<{ speakerName: string; text: string }> = [];
@@ -230,7 +241,7 @@ export function parseScreenplayText(
     const existing = speakerMap.get(key);
     if (existing) return existing;
 
-    if (speakerMap.size >= 35) {
+    if (speakerMap.size >= 135) {
       truncatedSpeakers = true;
       return Array.from(speakerMap.values())[0];
     }
@@ -238,7 +249,10 @@ export function parseScreenplayText(
     const id = `speaker_${speakerMap.size + 1}`;
     let created: DialogueSpeaker;
 
-    const rosterMatch = findMysteryCharacter(name);
+    const rosterMatch =
+      project === 'srt'
+        ? findSrtCharacter(name)
+        : findDuniaNayaCharacter(name);
     const canonicalKey = (rosterMatch?.name ?? name).toLowerCase();
     const existingCanonical = speakerMap.get(canonicalKey);
     if (existingCanonical) return existingCanonical;
@@ -253,6 +267,10 @@ export function parseScreenplayText(
       const preset =
         CHARACTER_ACTING_PRESETS.find((p) => p.id === presetId) ??
         CHARACTER_ACTING_PRESETS[0];
+      const resolvedNarratorStyle =
+        project === 'srt' && presetId === 'narrator_sedang_tenang'
+          ? 'Balanced medium-low Indonesian male storyteller with a calm, steady, warm natural voice for animated event, community, and workplace stories. Smooth clear articulation and unhurried pacing. Never overly heavy, deep, booming, or goofy.'
+          : preset.style;
       created = {
         id,
         name: 'Narator',
@@ -260,9 +278,10 @@ export function parseScreenplayText(
         baseVoiceOverride: preset.baseVoiceOverride,
         genderOverride: preset.genderOverride,
         role: 'narrator',
-        style: preset.style,
+        style: resolvedNarratorStyle,
       };
     } else if (rosterMatch) {
+      const isNarratorEntry = rosterMatch.no === 0;
       created = {
         id,
         name: rosterMatch.name,
@@ -271,7 +290,7 @@ export function parseScreenplayText(
           ? rosterMatch.baseVoice
           : undefined,
         genderOverride: rosterMatch.gender,
-        role: rosterMatch.category === 'narrator' ? 'narrator' : 'character',
+        role: isNarratorEntry ? 'narrator' : 'character',
         style: rosterMatch.stylePrompt,
       };
     } else if (LEADER_HINT.test(name)) {
