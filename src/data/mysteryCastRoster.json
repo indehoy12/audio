@@ -1,0 +1,416 @@
+[
+  {
+    "no": 0,
+    "name": "Narator",
+    "aliases": [
+      "narrator",
+      "pencerita",
+      "pengisi suara",
+      "vo",
+      "voice over"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "Dewasa Muda",
+    "voiceCharacteristics": "Pria suara sedang & tenang (Puck), lebih mantap dari Arga namun tidak terlalu berat",
+    "stylePrompt": "Balanced medium-low Indonesian male storyteller with a calm, steady, warm natural voice for school mystery stories. More composed and grounded than a playful comedian, with smooth clear articulation and unhurried pacing. Never overly heavy, deep, booming, or gravelly."
+  },
+  {
+    "no": 1,
+    "name": "Bimo Pradana",
+    "aliases": [
+      "bimo",
+      "mo"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "13–15 th",
+    "voiceCharacteristics": "Remaja laki-laki, jernih, agak rendah dan tenang",
+    "intonation": "Terukur, tegas ketika menemukan petunjuk",
+    "stylePrompt": "Indonesian teenage boy, 13-15, clear calm slightly low youthful voice, smart, observant, logical, measured pacing, firm when spotting a clue. Smooth and natural, never overly heavy or booming adult."
+  },
+  {
+    "no": 2,
+    "name": "Lani Kirana Putri",
+    "aliases": [
+      "lani",
+      "lani kirana"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "13–15 th",
+    "voiceCharacteristics": "Remaja perempuan, cerah dan hangat",
+    "intonation": "Luwes, penuh rasa ingin tahu, tetapi tetap tegas",
+    "stylePrompt": "Indonesian teenage girl, 13-15, bright warm clear voice, smart, critical, brave and empathetic, natural curious intonation while remaining firm"
+  },
+  {
+    "no": 3,
+    "name": "Dito Ramadhan",
+    "aliases": [
+      "dito"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "13–15 th",
+    "voiceCharacteristics": "Remaja laki-laki, ringan, agak tinggi",
+    "intonation": "Ekspresif, agak cepat, dengan jeda komedi",
+    "stylePrompt": "Indonesian teenage boy, 13-15, light slightly high cheerful voice, funny, spontaneous, loyal food-lover, expressive slightly quick pacing with comedic pauses"
+  },
+  {
+    "no": 4,
+    "name": "Raka Mahendra",
+    "aliases": [
+      "raka"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "14–16 th",
+    "voiceCharacteristics": "Mantap, energik",
+    "stylePrompt": "Indonesian teenage boy, 14-16, steady energetic confident voice, active, competitive, brave, brisk enthusiastic delivery"
+  },
+  {
+    "no": 5,
+    "name": "Fajar Wicaksana",
+    "aliases": [
+      "fajar"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "14–16 th",
+    "voiceCharacteristics": "Tenang, tajam, jelas",
+    "stylePrompt": "Indonesian teenage boy, 14-16, calm sharp clear youthful voice, analytical, ambitious, skeptical, articulate measured pacing. Never overly heavy, gravelly, or booming."
+  },
+  {
+    "no": 6,
+    "name": "Adit Nugraha",
+    "aliases": [
+      "adit"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "13–15 th",
+    "voiceCharacteristics": "Segar, antusias",
+    "stylePrompt": "Indonesian teenage boy, 13-15, fresh enthusiastic bright voice, creative, curious, eager conversational pacing"
+  },
+  {
+    "no": 7,
+    "name": "Naufal Alfarizi",
+    "aliases": [
+      "naufal"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "13–15 th",
+    "voiceCharacteristics": "Lembut, terukur",
+    "stylePrompt": "Indonesian teenage boy, 13-15, soft measured calm youthful voice, meticulous, thrifty, disciplined, neat unhurried phrasing. Never heavy or booming."
+  },
+  {
+    "no": 8,
+    "name": "Nisa Azzahra",
+    "aliases": [
+      "nisa"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "13–15 th",
+    "voiceCharacteristics": "Lembut, agak rendah",
+    "stylePrompt": "Indonesian teenage girl, 13-15, soft slightly low quiet voice, observant, careful, subtle mysterious calm poise"
+  },
+  {
+    "no": 9,
+    "name": "Mira Anggraini",
+    "aliases": [
+      "mira"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "14–16 th",
+    "voiceCharacteristics": "Mantap dan lugas",
+    "stylePrompt": "Indonesian teenage girl, 14-16, firm direct clear voice, disciplined, fair, composed student council leader tone"
+  },
+  {
+    "no": 10,
+    "name": "Tari Sekar Ayuningtyas",
+    "aliases": [
+      "tari",
+      "tari sekar"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "13–15 th",
+    "voiceCharacteristics": "Ceria dan ekspresif",
+    "stylePrompt": "Indonesian teenage girl, 13-15, cheerful expressive bright light voice, artistic, imaginative, lively melodic tone"
+  },
+  {
+    "no": 11,
+    "name": "Ayu Maharani",
+    "aliases": [
+      "ayu"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "13–15 th",
+    "voiceCharacteristics": "Lembut dan hangat",
+    "stylePrompt": "Indonesian teenage girl, 13-15, soft warm gentle voice, friendly, patient, empathetic, soothing pleasant delivery"
+  },
+  {
+    "no": 12,
+    "name": "Salsa Nuraini",
+    "aliases": [
+      "salsa"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "14–16 th",
+    "voiceCharacteristics": "Jernih, artikulasi rapi",
+    "stylePrompt": "Indonesian teenage girl, 14-16, crisp clear voice with neat articulation, observant, sharp-witted, lightly humorous"
+  },
+  {
+    "no": 13,
+    "name": "Pak Arif Wijaya",
+    "aliases": [
+      "pak arif",
+      "arif"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "26–28 th",
+    "voiceCharacteristics": "Tenang dan hangat",
+    "stylePrompt": "Young Indonesian male teacher, 26-28, calm warm thoughtful voice, creative, reflective, friendly unforced conversational tone"
+  },
+  {
+    "no": 14,
+    "name": "Pak Budi Santoso",
+    "aliases": [
+      "pak budi",
+      "budi"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "43–45 th",
+    "voiceCharacteristics": "Agak rendah, terukur",
+    "stylePrompt": "Indonesian male teacher, 43-45, slightly low measured formal voice, orderly, fair, calm respectful authority"
+  },
+  {
+    "no": 15,
+    "name": "Pak Damar Setiawan",
+    "aliases": [
+      "pak damar",
+      "damar"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "39–41 th",
+    "voiceCharacteristics": "Rendah, santai",
+    "stylePrompt": "Indonesian man, 39-41, low relaxed grounded voice, practical, patient, hardworking, warm down-to-earth pacing"
+  },
+  {
+    "no": 16,
+    "name": "Pak Rizal Hidayat",
+    "aliases": [
+      "pak rizal",
+      "rizal"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "31–33 th",
+    "voiceCharacteristics": "Enerjik, bersemangat",
+    "stylePrompt": "Indonesian male sports teacher, 31-33, energetic spirited clear voice, athletic, disciplined, motivating upbeat tone"
+  },
+  {
+    "no": 17,
+    "name": "Pak Hendra Saputra",
+    "aliases": [
+      "pak hendra",
+      "hendra"
+    ],
+    "gender": "male",
+    "baseVoice": "Fenrir",
+    "ageRange": "48–50 th",
+    "voiceCharacteristics": "Rendah, mantap",
+    "stylePrompt": "Mature Indonesian male principal or senior teacher, 48-50, low steady authoritative voice, wise, dignified, calm composed delivery"
+  },
+  {
+    "no": 18,
+    "name": "Bu Sari Puspitasari",
+    "aliases": [
+      "bu sari",
+      "bu sari puspitasari"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "26–28 th",
+    "voiceCharacteristics": "Lembut, agak lambat",
+    "stylePrompt": "Young Indonesian female teacher, 26-28, soft calm unhurried voice, careful, patient, soothing gentle phrasing"
+  },
+  {
+    "no": 19,
+    "name": "Bu Maya Larasati",
+    "aliases": [
+      "bu maya",
+      "maya"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "26–28 th",
+    "voiceCharacteristics": "Cerah, ekspresif",
+    "stylePrompt": "Young Indonesian female art teacher, 26-28, bright expressive cheerful voice, artistic, creative, warm inspiring energy"
+  },
+  {
+    "no": 20,
+    "name": "Bu Dewi Rahmawati",
+    "aliases": [
+      "bu dewi",
+      "dewi"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "34–36 th",
+    "voiceCharacteristics": "Jelas, tegas tanpa galak",
+    "stylePrompt": "Indonesian female teacher, 34-36, clear warm firm voice without harshness, fair, trustworthy, composed articulation"
+  },
+  {
+    "no": 21,
+    "name": "Bu Wati Kurniasih",
+    "aliases": [
+      "bu wati",
+      "wati"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "26–28 th",
+    "voiceCharacteristics": "Hangat, natural",
+    "stylePrompt": "Young Indonesian female teacher, 26-28, warm natural friendly voice, lightly humorous, approachable conversational cadence"
+  },
+  {
+    "no": 22,
+    "name": "Pak Harun Firmansyah",
+    "assetId": "pak_guru",
+    "aliases": [
+      "pak harun",
+      "harun",
+      "pak_guru",
+      "pak guru"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "52–54 th",
+    "voiceCharacteristics": "Rendah, bersahabat",
+    "stylePrompt": "Senior Indonesian male teacher, 52-54, low warm friendly voice, wise, experienced, comforting grandfatherly mentor tone"
+  },
+  {
+    "no": 23,
+    "name": "Bu Anisa Permatasari",
+    "assetId": "bu_dokter",
+    "aliases": [
+      "bu anisa",
+      "anisa",
+      "bu_dokter",
+      "bu dokter"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "30–32 th",
+    "voiceCharacteristics": "Jernih, menenangkan",
+    "stylePrompt": "Indonesian female doctor or health staff, 30-32, clear reassuring calm voice, professional, caring, gentle steady tone"
+  },
+  {
+    "no": 24,
+    "name": "Rani Melati (Mbak Koki)",
+    "aliases": [
+      "rani",
+      "rani melati",
+      "mbak koki",
+      "koki",
+      "mbak rani"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "25–27 th",
+    "voiceCharacteristics": "Ceria, responsif",
+    "stylePrompt": "Young Indonesian woman working at the school canteen, 25-27, lively cheerful responsive voice, nimble, hardworking, playful humor"
+  },
+  {
+    "no": 25,
+    "name": "Ibu Rina Kartikasari",
+    "aliases": [
+      "ibu rina",
+      "bu rina",
+      "rina",
+      "ibu"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "38–40 th",
+    "voiceCharacteristics": "Hangat dan keibuan",
+    "stylePrompt": "Indonesian mother, 38-40, warm gentle maternal voice, loving, realistic, calm comforting delivery"
+  },
+  {
+    "no": 26,
+    "name": "Kakek Jaya Suradipa",
+    "aliases": [
+      "kakek jaya",
+      "kakek",
+      "jaya"
+    ],
+    "gender": "male",
+    "baseVoice": "Charon",
+    "ageRange": "66–68 th",
+    "voiceCharacteristics": "Rendah, santai",
+    "stylePrompt": "Elderly Indonesian grandfather, 66-68, low relaxed warm voice, patient, experienced, calm unhurried pacing"
+  },
+  {
+    "no": 27,
+    "name": "Kakek Hasan Mulyono",
+    "aliases": [
+      "kakek hasan",
+      "hasan"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "64–66 th",
+    "voiceCharacteristics": "Ringan, agak lambat",
+    "stylePrompt": "Friendly elderly Indonesian grandfather, 64-66, light gentle slightly slow storytelling voice, warm nostalgic charm"
+  },
+  {
+    "no": 28,
+    "name": "Nenek Ina Widyastuti",
+    "aliases": [
+      "nenek ina",
+      "ina"
+    ],
+    "gender": "female",
+    "baseVoice": "Kore",
+    "ageRange": "61–63 th",
+    "voiceCharacteristics": "Hangat dan lugas",
+    "stylePrompt": "Mature Indonesian grandmother, 61-63, warm direct crisp voice, practical, observant, thrifty, clear matter-of-fact pacing"
+  },
+  {
+    "no": 29,
+    "name": "Nenek Sri Handayani",
+    "aliases": [
+      "nenek sri",
+      "nenek",
+      "sri"
+    ],
+    "gender": "female",
+    "baseVoice": "Zephyr",
+    "ageRange": "65–67 th",
+    "voiceCharacteristics": "Lembut, tenang",
+    "stylePrompt": "Elderly Indonesian grandmother, 65-67, soft calm soothing voice, wise, empathetic, gentle unhurried warmth"
+  },
+  {
+    "no": 30,
+    "name": "Pak Bayu Prasetyo (Kurir)",
+    "aliases": [
+      "pak bayu",
+      "bayu",
+      "kurir"
+    ],
+    "gender": "male",
+    "baseVoice": "Puck",
+    "ageRange": "29–31 th",
+    "voiceCharacteristics": "Ringan, agak cepat",
+    "stylePrompt": "Indonesian courier, 29-31, light polite slightly brisk voice, nimble, efficient, friendly everyday energy"
+  }
+]

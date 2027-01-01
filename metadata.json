@@ -1,0 +1,6 @@
+{
+  "name": "SuaraNaskah",
+  "description": "Studio pengubah naskah dan skrip menjadi suara narasi dan dialog multi-pembicara berkualitas tinggi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
